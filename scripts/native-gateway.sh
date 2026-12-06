@@ -281,9 +281,18 @@ wait_ready() {
     die "the gateway did not answer /healthz on $base; see $LOG_DIR/gateway.log"
   ok "gateway answers on $base"
   token="$(oc_secret OPENCLAW_GATEWAY_TOKEN .env)"
-  code="$(oc_curl -s -m 5 -o /dev/null -w '%{http_code}' "$base/v1/models")"
+  # /healthz answers before the agents are loaded, and with a full profile the
+  # first /v1/models can outlast a short timeout. A curl failure inside the
+  # assignment would end the script under set -e with no message, so wait for
+  # it as for /healthz and name what it last returned.
+  code=000
+  for _ in $(seq 1 60); do
+    code="$(oc_curl -s -m 10 -o /dev/null -w '%{http_code}' "$base/v1/models" || true)"
+    [[ "$code" == 000 ]] || break
+    sleep 2
+  done
   [[ "$code" == 401 ]] || die "/v1/models without the token returned $code, expected 401"
-  ids="$(oc_curl -sf -m 10 -H "Authorization: Bearer $token" "$base/v1/models" | jq -r '.data[].id')" || \
+  ids="$(oc_curl -sf -m 30 -H "Authorization: Bearer $token" "$base/v1/models" | jq -r '.data[].id')" || \
     die "/v1/models with the token failed"
   while IFS= read -r id; do
     [[ -n "$id" ]] || continue
