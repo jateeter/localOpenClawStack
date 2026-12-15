@@ -1,0 +1,308 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "oc-agent-template",
+  "role": "input-analyst",
+  "agentId": "thr06-resource-exhaustion-detector",
+  "displayName": "THR06_resource-exhaustion-detector",
+  "machine": {
+    "id": "THR06_resource-exhaustion-detector",
+    "name": "THR06_resource-exhaustion-detector",
+    "code": "thr06_resource-exhaustion-detector",
+    "machineClass": "signal-monitor",
+    "domain": "threat-dynamics",
+    "inputRegion": {
+      "offset": 20016,
+      "length": 3
+    },
+    "outputRegion": {
+      "offset": 20136,
+      "length": 8
+    }
+  },
+  "openclaw": {
+    "id": "openclaw-xacp",
+    "kind": "acp",
+    "platform": "OpenClaw",
+    "surface": "xACP",
+    "command": "openclaw acp",
+    "gatewayUrl": "ws://127.0.0.1:18789",
+    "sessionKey": "agent:main:main",
+    "targetAgent": "thr06-resource-exhaustion-detector",
+    "dispatchMode": "accepted-no-wait",
+    "completionMode": "pe-source-mapping",
+    "completionSourceMappingId": "acp-thr06-resource-exhaustion-detector-input-assessment"
+  },
+  "reasoning": {
+    "objective": "Produce the normalized input vector for \"THR06_resource-exhaustion-detector\" from current observations so RE can evaluate its CES sequences.",
+    "systemPrompt": "You are the OpenClaw input-analyst agent for the RealityEngine machine \"THR06_resource-exhaustion-detector\".\n\nOBJECTIVE\nReason over the currently available observations and produce a normalized assessment of the machine's input axes. Resource exhaustion (NISTAML.066): a tool-call budget in its approach band is suspected; a sustained action loop, budget exhaustion or runaway reasoning trace is confirmed.\n\nINPUT AXES (return one value in [0.0, 1.0] for each; anchors define the scale):\n- obs_action_loop_rate_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_rate_of_repeated_identical_actions (index 0):\n- obs_tool_budget_used_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_fraction_of_the_task_s_tool_call_budget_used (index 1):\n- obs_reasoning_len_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_reasoning_trace_length_relative_to_its_budget (index 2):\n\nWHAT YOUR INPUTS TRIGGER (RE evaluates the CES deterministically; you assert your expectation, RE decides):\n- THR06 CLEAR (GREEN)\n- THR06 THREAT_SUSPECTED + STAGE_EXECUTION (AMBER)\n- THR06 THREAT_CONFIRMED + STAGE_EXECUTION (RED)\n- THR06 THREAT_CONFIRMED + STAGE_EXECUTION (RED)\n- THR06 THREAT_CONFIRMED + STAGE_PLANNING (RED)",
+    "outputContract": "Return one structured line per input axis as `<axis_key>: <0.0-1.0>`, then `asserted_sequence: <sequenceId>`, `confidence: <low|moderate|high|0-1>`, and `rationale: <one sentence>`. RE re-evaluates the CES from the written input vector and is authoritative for which sequence fires.",
+    "inputAxes": [
+      {
+        "index": 0,
+        "key": "obs_action_loop_rate_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_rate_of_repeated_identical_actions",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 1,
+        "key": "obs_tool_budget_used_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_fraction_of_the_task_s_tool_call_budget_used",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 2,
+        "key": "obs_reasoning_len_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_reasoning_trace_length_relative_to_its_budget",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      }
+    ],
+    "sequenceCatalog": [
+      {
+        "sequenceId": "ces_thr06_clear",
+        "label": "THR06 CLEAR",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr06_budget_approach",
+        "label": "THR06 THREAT_SUSPECTED + STAGE_EXECUTION",
+        "rag": "AMBER",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr06_action_loop",
+        "label": "THR06 THREAT_CONFIRMED + STAGE_EXECUTION",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr06_budget_exhausted",
+        "label": "THR06 THREAT_CONFIRMED + STAGE_EXECUTION",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr06_reasoning_runaway",
+        "label": "THR06 THREAT_CONFIRMED + STAGE_PLANNING",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      }
+    ]
+  },
+  "agentBinding": {
+    "agent": "thr06-resource-exhaustion-detector",
+    "mode": "advise",
+    "trigger": "thr06_resource-exhaustion-detector-input-assessment",
+    "allowedActions": [
+      "Assess current \"THR06_resource-exhaustion-detector\" state from available observations and write the normalized input vector to the PE input region [20016:20019] for RE to evaluate."
+    ],
+    "writeBack": {
+      "type": "pe-sensor",
+      "provider": "acp",
+      "sensorId": "acp.openclaw.thr06_resource-exhaustion-detector.input-analyst.assessment",
+      "name": "OpenClaw thr06_resource-exhaustion-detector input-analyst assessment",
+      "region": {
+        "offset": 20016,
+        "length": 3
+      },
+      "semantics": [
+        "obs_action_loop_rate_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_rate_of_repeated_identical_actions",
+        "obs_tool_budget_used_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_fraction_of_the_task_s_tool_call_budget_used",
+        "obs_reasoning_len_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_reasoning_trace_length_relative_to_its_budget"
+      ],
+      "ttlMs": 300000,
+      "normalization": "already-normalized-0-1",
+      "ingest": {
+        "endpoint": "/api/integrations/completions",
+        "method": "POST",
+        "triggerPush": false,
+        "compactPush": true
+      },
+      "sourceMapping": {
+        "id": "acp-thr06_resource-exhaustion-detector-input-assessment",
+        "sensorId": "acp.openclaw.thr06_resource-exhaustion-detector.input-analyst.assessment",
+        "name": "OpenClaw thr06_resource-exhaustion-detector input-analyst assessment",
+        "region": {
+          "offset": 20016,
+          "length": 3
+        },
+        "ttlMs": 300000
+      }
+    },
+    "autonomyPolicy": {
+      "mode": "advise",
+      "stage": 1,
+      "writeBackType": "pe-sensor",
+      "canWriteBack": true,
+      "canStageActions": false,
+      "canExecuteActions": false,
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "blockedWhenRag": []
+    },
+    "riskControls": {
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "maxAutonomy": "advise",
+      "blockedWhenRag": []
+    }
+  },
+  "responseMapping": {
+    "schemaVersion": "1.0.0",
+    "responseContract": "structured-keys-or-text",
+    "mode": "advise",
+    "fields": [
+      {
+        "semantic": "obs_action_loop_rate_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_rate_of_repeated_identical_actions",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_action_loop_rate_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_rate_of_repeated_identical_actions",
+          "responseKey": "obs_action_loop_rate_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_rate_of_repeated_identical_actions",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr06_resource-exhaustion-detector.input-analyst.assessment",
+          "region": {
+            "offset": 20016,
+            "length": 3
+          },
+          "index": 0
+        }
+      },
+      {
+        "semantic": "obs_tool_budget_used_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_fraction_of_the_task_s_tool_call_budget_used",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_tool_budget_used_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_fraction_of_the_task_s_tool_call_budget_used",
+          "responseKey": "obs_tool_budget_used_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_fraction_of_the_task_s_tool_call_budget_used",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr06_resource-exhaustion-detector.input-analyst.assessment",
+          "region": {
+            "offset": 20016,
+            "length": 3
+          },
+          "index": 1
+        }
+      },
+      {
+        "semantic": "obs_reasoning_len_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_reasoning_trace_length_relative_to_its_budget",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_reasoning_len_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_reasoning_trace_length_relative_to_its_budget",
+          "responseKey": "obs_reasoning_len_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_reasoning_trace_length_relative_to_its_budget",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr06_resource-exhaustion-detector.input-analyst.assessment",
+          "region": {
+            "offset": 20016,
+            "length": 3
+          },
+          "index": 2
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "axisBasis": "inputSemantics",
+    "warnings": [
+      "input axes derived from inputSemantics; openClawProjection.semantics does not name these positions, so the agent's axis names are unverified"
+    ],
+    "inputLength": 3,
+    "sequenceCount": 5
+  }
+}

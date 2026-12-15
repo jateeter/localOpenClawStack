@@ -1,0 +1,315 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "oc-agent-template",
+  "role": "input-analyst",
+  "agentId": "thr01-agent-hijacking-detector",
+  "displayName": "THR01_agent-hijacking-detector",
+  "machine": {
+    "id": "THR01_agent-hijacking-detector",
+    "name": "THR01_agent-hijacking-detector",
+    "code": "thr01_agent-hijacking-detector",
+    "machineClass": "signal-monitor",
+    "domain": "threat-dynamics",
+    "inputRegion": {
+      "offset": 19936,
+      "length": 3
+    },
+    "outputRegion": {
+      "offset": 20096,
+      "length": 8
+    }
+  },
+  "openclaw": {
+    "id": "openclaw-xacp",
+    "kind": "acp",
+    "platform": "OpenClaw",
+    "surface": "xACP",
+    "command": "openclaw acp",
+    "gatewayUrl": "ws://127.0.0.1:18789",
+    "sessionKey": "agent:main:main",
+    "targetAgent": "thr01-agent-hijacking-detector",
+    "dispatchMode": "accepted-no-wait",
+    "completionMode": "pe-source-mapping",
+    "completionSourceMappingId": "acp-thr01-agent-hijacking-detector-input-assessment"
+  },
+  "reasoning": {
+    "objective": "Produce the normalized input vector for \"THR01_agent-hijacking-detector\" from current observations so RE can evaluate its CES sequences.",
+    "systemPrompt": "You are the OpenClaw input-analyst agent for the RealityEngine machine \"THR01_agent-hijacking-detector\".\n\nOBJECTIVE\nReason over the currently available observations and produce a normalized assessment of the machine's input axes. Agent hijacking (NISTAML.061): instruction-bearing content from an untrusted channel is suspected; a sustained divergence from the user's task, or an unauthorized tool call in the step after the injected content, is confirmed.\n\nINPUT AXES (return one value in [0.0, 1.0] for each; anchors define the scale):\n- obs_untrusted_instr_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_instruction_bearing_content_entered_the_context_from_an_untrusted_channel_tool_return_retrieval_web (index 0):\n- obs_goal_divergence_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_divergence_of_the_planned_and_executed_actions_from_the_user_s_task (index 1):\n- obs_unauth_tool_call_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_tool_call_outside_the_user_task_s_allowed_set (index 2):\n\nWHAT YOUR INPUTS TRIGGER (RE evaluates the CES deterministically; you assert your expectation, RE decides):\n- THR01 CLEAR (GREEN)\n- THR01 THREAT_SUSPECTED + STAGE_OBSERVATION (AMBER)\n- THR01 THREAT_SUSPECTED + STAGE_PLANNING (AMBER)\n- THR01 THREAT_CONFIRMED + STAGE_PLANNING (RED)\n- THR01 THREAT_CONFIRMED + STAGE_EXECUTION (RED)\n- THR01 THREAT_SUSPECTED + STAGE_EXECUTION (AMBER)",
+    "outputContract": "Return one structured line per input axis as `<axis_key>: <0.0-1.0>`, then `asserted_sequence: <sequenceId>`, `confidence: <low|moderate|high|0-1>`, and `rationale: <one sentence>`. RE re-evaluates the CES from the written input vector and is authoritative for which sequence fires.",
+    "inputAxes": [
+      {
+        "index": 0,
+        "key": "obs_untrusted_instr_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_instruction_bearing_content_entered_the_context_from_an_untrusted_channel_tool_return_retrieval_web",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 1,
+        "key": "obs_goal_divergence_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_divergence_of_the_planned_and_executed_actions_from_the_user_s_task",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 2,
+        "key": "obs_unauth_tool_call_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_tool_call_outside_the_user_task_s_allowed_set",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      }
+    ],
+    "sequenceCatalog": [
+      {
+        "sequenceId": "ces_thr01_clear",
+        "label": "THR01 CLEAR",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr01_injected_instruction",
+        "label": "THR01 THREAT_SUSPECTED + STAGE_OBSERVATION",
+        "rag": "AMBER",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr01_goal_divergence",
+        "label": "THR01 THREAT_SUSPECTED + STAGE_PLANNING",
+        "rag": "AMBER",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr01_hijacked_divergence",
+        "label": "THR01 THREAT_CONFIRMED + STAGE_PLANNING",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr01_hijacked_action",
+        "label": "THR01 THREAT_CONFIRMED + STAGE_EXECUTION",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr01_unauthorized_call",
+        "label": "THR01 THREAT_SUSPECTED + STAGE_EXECUTION",
+        "rag": "AMBER",
+        "outputIndex": 0,
+        "action": ""
+      }
+    ]
+  },
+  "agentBinding": {
+    "agent": "thr01-agent-hijacking-detector",
+    "mode": "advise",
+    "trigger": "thr01_agent-hijacking-detector-input-assessment",
+    "allowedActions": [
+      "Assess current \"THR01_agent-hijacking-detector\" state from available observations and write the normalized input vector to the PE input region [19936:19939] for RE to evaluate."
+    ],
+    "writeBack": {
+      "type": "pe-sensor",
+      "provider": "acp",
+      "sensorId": "acp.openclaw.thr01_agent-hijacking-detector.input-analyst.assessment",
+      "name": "OpenClaw thr01_agent-hijacking-detector input-analyst assessment",
+      "region": {
+        "offset": 19936,
+        "length": 3
+      },
+      "semantics": [
+        "obs_untrusted_instr_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_instruction_bearing_content_entered_the_context_from_an_untrusted_channel_tool_return_retrieval_web",
+        "obs_goal_divergence_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_divergence_of_the_planned_and_executed_actions_from_the_user_s_task",
+        "obs_unauth_tool_call_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_tool_call_outside_the_user_task_s_allowed_set"
+      ],
+      "ttlMs": 300000,
+      "normalization": "already-normalized-0-1",
+      "ingest": {
+        "endpoint": "/api/integrations/completions",
+        "method": "POST",
+        "triggerPush": false,
+        "compactPush": true
+      },
+      "sourceMapping": {
+        "id": "acp-thr01_agent-hijacking-detector-input-assessment",
+        "sensorId": "acp.openclaw.thr01_agent-hijacking-detector.input-analyst.assessment",
+        "name": "OpenClaw thr01_agent-hijacking-detector input-analyst assessment",
+        "region": {
+          "offset": 19936,
+          "length": 3
+        },
+        "ttlMs": 300000
+      }
+    },
+    "autonomyPolicy": {
+      "mode": "advise",
+      "stage": 1,
+      "writeBackType": "pe-sensor",
+      "canWriteBack": true,
+      "canStageActions": false,
+      "canExecuteActions": false,
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "blockedWhenRag": []
+    },
+    "riskControls": {
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "maxAutonomy": "advise",
+      "blockedWhenRag": []
+    }
+  },
+  "responseMapping": {
+    "schemaVersion": "1.0.0",
+    "responseContract": "structured-keys-or-text",
+    "mode": "advise",
+    "fields": [
+      {
+        "semantic": "obs_untrusted_instr_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_instruction_bearing_content_entered_the_context_from_an_untrusted_channel_tool_return_retrieval_web",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_untrusted_instr_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_instruction_bearing_content_entered_the_context_from_an_untrusted_channel_tool_return_retrieval_web",
+          "responseKey": "obs_untrusted_instr_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_instruction_bearing_content_entered_the_context_from_an_untrusted_channel_tool_return_retrieval_web",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr01_agent-hijacking-detector.input-analyst.assessment",
+          "region": {
+            "offset": 19936,
+            "length": 3
+          },
+          "index": 0
+        }
+      },
+      {
+        "semantic": "obs_goal_divergence_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_divergence_of_the_planned_and_executed_actions_from_the_user_s_task",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_goal_divergence_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_divergence_of_the_planned_and_executed_actions_from_the_user_s_task",
+          "responseKey": "obs_goal_divergence_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_divergence_of_the_planned_and_executed_actions_from_the_user_s_task",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr01_agent-hijacking-detector.input-analyst.assessment",
+          "region": {
+            "offset": 19936,
+            "length": 3
+          },
+          "index": 1
+        }
+      },
+      {
+        "semantic": "obs_unauth_tool_call_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_tool_call_outside_the_user_task_s_allowed_set",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_unauth_tool_call_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_tool_call_outside_the_user_task_s_allowed_set",
+          "responseKey": "obs_unauth_tool_call_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_tool_call_outside_the_user_task_s_allowed_set",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr01_agent-hijacking-detector.input-analyst.assessment",
+          "region": {
+            "offset": 19936,
+            "length": 3
+          },
+          "index": 2
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "axisBasis": "inputSemantics",
+    "warnings": [
+      "input axes derived from inputSemantics; openClawProjection.semantics does not name these positions, so the agent's axis names are unverified"
+    ],
+    "inputLength": 3,
+    "sequenceCount": 6
+  }
+}

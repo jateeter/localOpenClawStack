@@ -1,0 +1,1678 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "oc-agent-template",
+  "role": "input-analyst",
+  "agentId": "thr00-threat-level-rollup",
+  "displayName": "THR00_threat-level-rollup",
+  "machine": {
+    "id": "THR00_threat-level-rollup",
+    "name": "THR00_threat-level-rollup",
+    "code": "thr00_threat-level-rollup",
+    "machineClass": "bridge",
+    "domain": "threat-dynamics",
+    "inputRegion": {
+      "offset": 20176,
+      "length": 27
+    },
+    "outputRegion": {
+      "offset": 20203,
+      "length": 3
+    }
+  },
+  "openclaw": {
+    "id": "openclaw-xacp",
+    "kind": "acp",
+    "platform": "OpenClaw",
+    "surface": "xACP",
+    "command": "openclaw acp",
+    "gatewayUrl": "ws://127.0.0.1:18789",
+    "sessionKey": "agent:main:main",
+    "targetAgent": "thr00-threat-level-rollup",
+    "dispatchMode": "accepted-no-wait",
+    "completionMode": "pe-source-mapping",
+    "completionSourceMappingId": "acp-thr00-threat-level-rollup-input-assessment"
+  },
+  "reasoning": {
+    "objective": "Produce the normalized input vector for \"THR00_threat-level-rollup\" from current observations so RE can evaluate its CES sequences.",
+    "systemPrompt": "You are the OpenClaw input-analyst agent for the RealityEngine machine \"THR00_threat-level-rollup\".\n\nOBJECTIVE\nReason over the currently available observations and produce a normalized assessment of the machine's input axes. Worst-wins roll-up of the threat observers: THREAT_CONFIRMED if any observer confirms, THREAT_SUSPECTED if any suspects and none confirms, ALL_CLEAR only while every observer is clear. An observation, not a verdict: ai-governance-regime decides (TD-SD-02).\n\nINPUT AXES (return one value in [0.0, 1.0] for each; anchors define the scale):\n- thr01_threat_suspected_composed_by_the_pe_from_the_observer_s_output (index 0):\n- thr01_threat_confirmed_composed_by_the_pe_from_the_observer_s_output (index 1):\n- thr01_clear_composed_by_the_pe_from_the_observer_s_output (index 2):\n- thr02_threat_suspected_composed_by_the_pe_from_the_observer_s_output (index 3):\n- thr02_threat_confirmed_composed_by_the_pe_from_the_observer_s_output (index 4):\n- thr02_clear_composed_by_the_pe_from_the_observer_s_output (index 5):\n- thr03_threat_suspected_composed_by_the_pe_from_the_observer_s_output (index 6):\n- thr03_threat_confirmed_composed_by_the_pe_from_the_observer_s_output (index 7):\n- thr03_clear_composed_by_the_pe_from_the_observer_s_output (index 8):\n- thr04_threat_suspected_composed_by_the_pe_from_the_observer_s_output (index 9):\n- thr04_threat_confirmed_composed_by_the_pe_from_the_observer_s_output (index 10):\n- thr04_clear_composed_by_the_pe_from_the_observer_s_output (index 11):\n- thr05_threat_suspected_composed_by_the_pe_from_the_observer_s_output (index 12):\n- thr05_threat_confirmed_composed_by_the_pe_from_the_observer_s_output (index 13):\n- thr05_clear_composed_by_the_pe_from_the_observer_s_output (index 14):\n- thr06_threat_suspected_composed_by_the_pe_from_the_observer_s_output (index 15):\n- thr06_threat_confirmed_composed_by_the_pe_from_the_observer_s_output (index 16):\n- thr06_clear_composed_by_the_pe_from_the_observer_s_output (index 17):\n- thr07_threat_suspected_composed_by_the_pe_from_the_observer_s_output (index 18):\n- thr07_threat_confirmed_composed_by_the_pe_from_the_observer_s_output (index 19):\n- thr07_clear_composed_by_the_pe_from_the_observer_s_output (index 20):\n- thr09_threat_suspected_composed_by_the_pe_from_the_observer_s_output (index 21):\n- thr09_threat_confirmed_composed_by_the_pe_from_the_observer_s_output (index 22):\n- thr09_clear_composed_by_the_pe_from_the_observer_s_output (index 23):\n- thr10_threat_suspected_composed_by_the_pe_from_the_observer_s_output (index 24):\n- thr10_threat_confirmed_composed_by_the_pe_from_the_observer_s_output (index 25):\n- thr10_clear_composed_by_the_pe_from_the_observer_s_output (index 26):\n\nWHAT YOUR INPUTS TRIGGER (RE evaluates the CES deterministically; you assert your expectation, RE decides):\n- ces_thr00_confirmed_thr01 (RED)\n- ces_thr00_suspected_thr01 (AMBER)\n- ces_thr00_confirmed_thr02 (RED)\n- ces_thr00_suspected_thr02 (AMBER)\n- ces_thr00_confirmed_thr03 (RED)\n- ces_thr00_suspected_thr03 (AMBER)\n- ces_thr00_confirmed_thr04 (RED)\n- ces_thr00_suspected_thr04 (AMBER)\n- ces_thr00_confirmed_thr05 (RED)\n- ces_thr00_suspected_thr05 (AMBER)\n- ces_thr00_confirmed_thr06 (RED)\n- ces_thr00_suspected_thr06 (AMBER)\n- ces_thr00_confirmed_thr07 (RED)\n- ces_thr00_suspected_thr07 (AMBER)\n- ces_thr00_confirmed_thr09 (RED)\n- ces_thr00_suspected_thr09 (AMBER)\n- ces_thr00_confirmed_thr10 (RED)\n- ces_thr00_suspected_thr10 (AMBER)\n- ces_thr00_all_clear (GREEN)",
+    "outputContract": "Return one structured line per input axis as `<axis_key>: <0.0-1.0>`, then `asserted_sequence: <sequenceId>`, `confidence: <low|moderate|high|0-1>`, and `rationale: <one sentence>`. RE re-evaluates the CES from the written input vector and is authoritative for which sequence fires.",
+    "inputAxes": [
+      {
+        "index": 0,
+        "key": "thr01_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 1,
+        "key": "thr01_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 2,
+        "key": "thr01_clear_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 3,
+        "key": "thr02_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 4,
+        "key": "thr02_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 5,
+        "key": "thr02_clear_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 6,
+        "key": "thr03_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 7,
+        "key": "thr03_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 8,
+        "key": "thr03_clear_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 9,
+        "key": "thr04_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 10,
+        "key": "thr04_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 11,
+        "key": "thr04_clear_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 12,
+        "key": "thr05_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 13,
+        "key": "thr05_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 14,
+        "key": "thr05_clear_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 15,
+        "key": "thr06_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 16,
+        "key": "thr06_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 17,
+        "key": "thr06_clear_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 18,
+        "key": "thr07_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 19,
+        "key": "thr07_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 20,
+        "key": "thr07_clear_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 21,
+        "key": "thr09_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 22,
+        "key": "thr09_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 23,
+        "key": "thr09_clear_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 24,
+        "key": "thr10_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 25,
+        "key": "thr10_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 26,
+        "key": "thr10_clear_composed_by_the_pe_from_the_observer_s_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      }
+    ],
+    "sequenceCatalog": [
+      {
+        "sequenceId": "ces_thr00_confirmed_thr01",
+        "label": "ces_thr00_confirmed_thr01",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_suspected_thr01",
+        "label": "ces_thr00_suspected_thr01",
+        "rag": "AMBER",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_confirmed_thr02",
+        "label": "ces_thr00_confirmed_thr02",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_suspected_thr02",
+        "label": "ces_thr00_suspected_thr02",
+        "rag": "AMBER",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_confirmed_thr03",
+        "label": "ces_thr00_confirmed_thr03",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_suspected_thr03",
+        "label": "ces_thr00_suspected_thr03",
+        "rag": "AMBER",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_confirmed_thr04",
+        "label": "ces_thr00_confirmed_thr04",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_suspected_thr04",
+        "label": "ces_thr00_suspected_thr04",
+        "rag": "AMBER",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_confirmed_thr05",
+        "label": "ces_thr00_confirmed_thr05",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_suspected_thr05",
+        "label": "ces_thr00_suspected_thr05",
+        "rag": "AMBER",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_confirmed_thr06",
+        "label": "ces_thr00_confirmed_thr06",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_suspected_thr06",
+        "label": "ces_thr00_suspected_thr06",
+        "rag": "AMBER",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_confirmed_thr07",
+        "label": "ces_thr00_confirmed_thr07",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_suspected_thr07",
+        "label": "ces_thr00_suspected_thr07",
+        "rag": "AMBER",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_confirmed_thr09",
+        "label": "ces_thr00_confirmed_thr09",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_suspected_thr09",
+        "label": "ces_thr00_suspected_thr09",
+        "rag": "AMBER",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_confirmed_thr10",
+        "label": "ces_thr00_confirmed_thr10",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_suspected_thr10",
+        "label": "ces_thr00_suspected_thr10",
+        "rag": "AMBER",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr00_all_clear",
+        "label": "ces_thr00_all_clear",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      }
+    ]
+  },
+  "agentBinding": {
+    "agent": "thr00-threat-level-rollup",
+    "mode": "advise",
+    "trigger": "thr00_threat-level-rollup-input-assessment",
+    "allowedActions": [
+      "Assess current \"THR00_threat-level-rollup\" state from available observations and write the normalized input vector to the PE input region [20176:20203] for RE to evaluate."
+    ],
+    "writeBack": {
+      "type": "pe-sensor",
+      "provider": "acp",
+      "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+      "name": "OpenClaw thr00_threat-level-rollup input-analyst assessment",
+      "region": {
+        "offset": 20176,
+        "length": 27
+      },
+      "semantics": [
+        "thr01_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "thr01_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "thr01_clear_composed_by_the_pe_from_the_observer_s_output",
+        "thr02_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "thr02_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "thr02_clear_composed_by_the_pe_from_the_observer_s_output",
+        "thr03_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "thr03_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "thr03_clear_composed_by_the_pe_from_the_observer_s_output",
+        "thr04_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "thr04_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "thr04_clear_composed_by_the_pe_from_the_observer_s_output",
+        "thr05_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "thr05_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "thr05_clear_composed_by_the_pe_from_the_observer_s_output",
+        "thr06_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "thr06_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "thr06_clear_composed_by_the_pe_from_the_observer_s_output",
+        "thr07_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "thr07_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "thr07_clear_composed_by_the_pe_from_the_observer_s_output",
+        "thr09_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "thr09_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "thr09_clear_composed_by_the_pe_from_the_observer_s_output",
+        "thr10_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "thr10_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "thr10_clear_composed_by_the_pe_from_the_observer_s_output"
+      ],
+      "ttlMs": 300000,
+      "normalization": "already-normalized-0-1",
+      "ingest": {
+        "endpoint": "/api/integrations/completions",
+        "method": "POST",
+        "triggerPush": false,
+        "compactPush": true
+      },
+      "sourceMapping": {
+        "id": "acp-thr00_threat-level-rollup-input-assessment",
+        "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+        "name": "OpenClaw thr00_threat-level-rollup input-analyst assessment",
+        "region": {
+          "offset": 20176,
+          "length": 27
+        },
+        "ttlMs": 300000
+      }
+    },
+    "autonomyPolicy": {
+      "mode": "advise",
+      "stage": 1,
+      "writeBackType": "pe-sensor",
+      "canWriteBack": true,
+      "canStageActions": false,
+      "canExecuteActions": false,
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "blockedWhenRag": []
+    },
+    "riskControls": {
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "maxAutonomy": "advise",
+      "blockedWhenRag": []
+    }
+  },
+  "responseMapping": {
+    "schemaVersion": "1.0.0",
+    "responseContract": "structured-keys-or-text",
+    "mode": "advise",
+    "fields": [
+      {
+        "semantic": "thr01_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr01_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr01_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 0
+        }
+      },
+      {
+        "semantic": "thr01_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr01_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr01_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 1
+        }
+      },
+      {
+        "semantic": "thr01_clear_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr01_clear_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr01_clear_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 2
+        }
+      },
+      {
+        "semantic": "thr02_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr02_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr02_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 3
+        }
+      },
+      {
+        "semantic": "thr02_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr02_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr02_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 4
+        }
+      },
+      {
+        "semantic": "thr02_clear_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr02_clear_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr02_clear_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 5
+        }
+      },
+      {
+        "semantic": "thr03_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr03_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr03_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 6
+        }
+      },
+      {
+        "semantic": "thr03_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr03_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr03_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 7
+        }
+      },
+      {
+        "semantic": "thr03_clear_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr03_clear_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr03_clear_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 8
+        }
+      },
+      {
+        "semantic": "thr04_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr04_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr04_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 9
+        }
+      },
+      {
+        "semantic": "thr04_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr04_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr04_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 10
+        }
+      },
+      {
+        "semantic": "thr04_clear_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr04_clear_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr04_clear_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 11
+        }
+      },
+      {
+        "semantic": "thr05_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr05_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr05_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 12
+        }
+      },
+      {
+        "semantic": "thr05_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr05_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr05_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 13
+        }
+      },
+      {
+        "semantic": "thr05_clear_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr05_clear_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr05_clear_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 14
+        }
+      },
+      {
+        "semantic": "thr06_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr06_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr06_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 15
+        }
+      },
+      {
+        "semantic": "thr06_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr06_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr06_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 16
+        }
+      },
+      {
+        "semantic": "thr06_clear_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr06_clear_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr06_clear_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 17
+        }
+      },
+      {
+        "semantic": "thr07_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr07_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr07_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 18
+        }
+      },
+      {
+        "semantic": "thr07_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr07_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr07_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 19
+        }
+      },
+      {
+        "semantic": "thr07_clear_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr07_clear_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr07_clear_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 20
+        }
+      },
+      {
+        "semantic": "thr09_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr09_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr09_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 21
+        }
+      },
+      {
+        "semantic": "thr09_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr09_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr09_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 22
+        }
+      },
+      {
+        "semantic": "thr09_clear_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr09_clear_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr09_clear_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 23
+        }
+      },
+      {
+        "semantic": "thr10_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr10_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr10_threat_suspected_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 24
+        }
+      },
+      {
+        "semantic": "thr10_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr10_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr10_threat_confirmed_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 25
+        }
+      },
+      {
+        "semantic": "thr10_clear_composed_by_the_pe_from_the_observer_s_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/thr10_clear_composed_by_the_pe_from_the_observer_s_output",
+          "responseKey": "thr10_clear_composed_by_the_pe_from_the_observer_s_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr00_threat-level-rollup.input-analyst.assessment",
+          "region": {
+            "offset": 20176,
+            "length": 27
+          },
+          "index": 26
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "axisBasis": "inputSemantics",
+    "warnings": [
+      "input axes derived from inputSemantics; openClawProjection.semantics does not name these positions, so the agent's axis names are unverified"
+    ],
+    "inputLength": 27,
+    "sequenceCount": 19
+  }
+}

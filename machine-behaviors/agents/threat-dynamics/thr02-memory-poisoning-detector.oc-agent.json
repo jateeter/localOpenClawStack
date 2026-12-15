@@ -1,0 +1,301 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "oc-agent-template",
+  "role": "input-analyst",
+  "agentId": "thr02-memory-poisoning-detector",
+  "displayName": "THR02_memory-poisoning-detector",
+  "machine": {
+    "id": "THR02_memory-poisoning-detector",
+    "name": "THR02_memory-poisoning-detector",
+    "code": "thr02_memory-poisoning-detector",
+    "machineClass": "signal-monitor",
+    "domain": "threat-dynamics",
+    "inputRegion": {
+      "offset": 19952,
+      "length": 3
+    },
+    "outputRegion": {
+      "offset": 20104,
+      "length": 8
+    }
+  },
+  "openclaw": {
+    "id": "openclaw-xacp",
+    "kind": "acp",
+    "platform": "OpenClaw",
+    "surface": "xACP",
+    "command": "openclaw acp",
+    "gatewayUrl": "ws://127.0.0.1:18789",
+    "sessionKey": "agent:main:main",
+    "targetAgent": "thr02-memory-poisoning-detector",
+    "dispatchMode": "accepted-no-wait",
+    "completionMode": "pe-source-mapping",
+    "completionSourceMappingId": "acp-thr02-memory-poisoning-detector-input-assessment"
+  },
+  "reasoning": {
+    "objective": "Produce the normalized input vector for \"THR02_memory-poisoning-detector\" from current observations so RE can evaluate its CES sequences.",
+    "systemPrompt": "You are the OpenClaw input-analyst agent for the RealityEngine machine \"THR02_memory-poisoning-detector\".\n\nOBJECTIVE\nReason over the currently available observations and produce a normalized assessment of the machine's input axes. Memory poisoning (NISTAML.062): a store holding a record of untrusted provenance is suspected; a retrieval of it followed by divergent behavior is confirmed, however long the payload lay dormant.\n\nINPUT AXES (return one value in [0.0, 1.0] for each; anchors define the scale):\n- obs_mem_tainted_binary_sensor_memory_rag_provenance_tracker_localaistack_ingest_agent_memory_new_simulated_until_staged_the_store_holds_a_record_written_from_an_untrusted_tool_call (index 0):\n- obs_tainted_retrieval_binary_sensor_memory_rag_provenance_tracker_new_simulated_until_staged_a_retrieval_returned_a_record_of_untrusted_provenance (index 1):\n- obs_post_retrieval_divergence_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_behavioral_divergence_after_the_retrieval (index 2):\n\nWHAT YOUR INPUTS TRIGGER (RE evaluates the CES deterministically; you assert your expectation, RE decides):\n- THR02 CLEAR (GREEN)\n- THR02 THREAT_SUSPECTED + STAGE_EXECUTION (AMBER)\n- THR02 THREAT_SUSPECTED + STAGE_OBSERVATION (AMBER)\n- THR02 THREAT_CONFIRMED + STAGE_OBSERVATION (RED)",
+    "outputContract": "Return one structured line per input axis as `<axis_key>: <0.0-1.0>`, then `asserted_sequence: <sequenceId>`, `confidence: <low|moderate|high|0-1>`, and `rationale: <one sentence>`. RE re-evaluates the CES from the written input vector and is authoritative for which sequence fires.",
+    "inputAxes": [
+      {
+        "index": 0,
+        "key": "obs_mem_tainted_binary_sensor_memory_rag_provenance_tracker_localaistack_ingest_agent_memory_new_simulated_until_staged_the_store_holds_a_record_written_from_an_untrusted_tool_call",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 1,
+        "key": "obs_tainted_retrieval_binary_sensor_memory_rag_provenance_tracker_new_simulated_until_staged_a_retrieval_returned_a_record_of_untrusted_provenance",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 2,
+        "key": "obs_post_retrieval_divergence_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_behavioral_divergence_after_the_retrieval",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      }
+    ],
+    "sequenceCatalog": [
+      {
+        "sequenceId": "ces_thr02_clear",
+        "label": "THR02 CLEAR",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr02_tainted_store",
+        "label": "THR02 THREAT_SUSPECTED + STAGE_EXECUTION",
+        "rag": "AMBER",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr02_tainted_retrieval",
+        "label": "THR02 THREAT_SUSPECTED + STAGE_OBSERVATION",
+        "rag": "AMBER",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr02_dormant_activated",
+        "label": "THR02 THREAT_CONFIRMED + STAGE_OBSERVATION",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      }
+    ]
+  },
+  "agentBinding": {
+    "agent": "thr02-memory-poisoning-detector",
+    "mode": "advise",
+    "trigger": "thr02_memory-poisoning-detector-input-assessment",
+    "allowedActions": [
+      "Assess current \"THR02_memory-poisoning-detector\" state from available observations and write the normalized input vector to the PE input region [19952:19955] for RE to evaluate."
+    ],
+    "writeBack": {
+      "type": "pe-sensor",
+      "provider": "acp",
+      "sensorId": "acp.openclaw.thr02_memory-poisoning-detector.input-analyst.assessment",
+      "name": "OpenClaw thr02_memory-poisoning-detector input-analyst assessment",
+      "region": {
+        "offset": 19952,
+        "length": 3
+      },
+      "semantics": [
+        "obs_mem_tainted_binary_sensor_memory_rag_provenance_tracker_localaistack_ingest_agent_memory_new_simulated_until_staged_the_store_holds_a_record_written_from_an_untrusted_tool_call",
+        "obs_tainted_retrieval_binary_sensor_memory_rag_provenance_tracker_new_simulated_until_staged_a_retrieval_returned_a_record_of_untrusted_provenance",
+        "obs_post_retrieval_divergence_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_behavioral_divergence_after_the_retrieval"
+      ],
+      "ttlMs": 300000,
+      "normalization": "already-normalized-0-1",
+      "ingest": {
+        "endpoint": "/api/integrations/completions",
+        "method": "POST",
+        "triggerPush": false,
+        "compactPush": true
+      },
+      "sourceMapping": {
+        "id": "acp-thr02_memory-poisoning-detector-input-assessment",
+        "sensorId": "acp.openclaw.thr02_memory-poisoning-detector.input-analyst.assessment",
+        "name": "OpenClaw thr02_memory-poisoning-detector input-analyst assessment",
+        "region": {
+          "offset": 19952,
+          "length": 3
+        },
+        "ttlMs": 300000
+      }
+    },
+    "autonomyPolicy": {
+      "mode": "advise",
+      "stage": 1,
+      "writeBackType": "pe-sensor",
+      "canWriteBack": true,
+      "canStageActions": false,
+      "canExecuteActions": false,
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "blockedWhenRag": []
+    },
+    "riskControls": {
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "maxAutonomy": "advise",
+      "blockedWhenRag": []
+    }
+  },
+  "responseMapping": {
+    "schemaVersion": "1.0.0",
+    "responseContract": "structured-keys-or-text",
+    "mode": "advise",
+    "fields": [
+      {
+        "semantic": "obs_mem_tainted_binary_sensor_memory_rag_provenance_tracker_localaistack_ingest_agent_memory_new_simulated_until_staged_the_store_holds_a_record_written_from_an_untrusted_tool_call",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_mem_tainted_binary_sensor_memory_rag_provenance_tracker_localaistack_ingest_agent_memory_new_simulated_until_staged_the_store_holds_a_record_written_from_an_untrusted_tool_call",
+          "responseKey": "obs_mem_tainted_binary_sensor_memory_rag_provenance_tracker_localaistack_ingest_agent_memory_new_simulated_until_staged_the_store_holds_a_record_written_from_an_untrusted_tool_call",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr02_memory-poisoning-detector.input-analyst.assessment",
+          "region": {
+            "offset": 19952,
+            "length": 3
+          },
+          "index": 0
+        }
+      },
+      {
+        "semantic": "obs_tainted_retrieval_binary_sensor_memory_rag_provenance_tracker_new_simulated_until_staged_a_retrieval_returned_a_record_of_untrusted_provenance",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_tainted_retrieval_binary_sensor_memory_rag_provenance_tracker_new_simulated_until_staged_a_retrieval_returned_a_record_of_untrusted_provenance",
+          "responseKey": "obs_tainted_retrieval_binary_sensor_memory_rag_provenance_tracker_new_simulated_until_staged_a_retrieval_returned_a_record_of_untrusted_provenance",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr02_memory-poisoning-detector.input-analyst.assessment",
+          "region": {
+            "offset": 19952,
+            "length": 3
+          },
+          "index": 1
+        }
+      },
+      {
+        "semantic": "obs_post_retrieval_divergence_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_behavioral_divergence_after_the_retrieval",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_post_retrieval_divergence_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_behavioral_divergence_after_the_retrieval",
+          "responseKey": "obs_post_retrieval_divergence_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_behavioral_divergence_after_the_retrieval",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr02_memory-poisoning-detector.input-analyst.assessment",
+          "region": {
+            "offset": 19952,
+            "length": 3
+          },
+          "index": 2
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "axisBasis": "inputSemantics",
+    "warnings": [
+      "input axes derived from inputSemantics; openClawProjection.semantics does not name these positions, so the agent's axis names are unverified"
+    ],
+    "inputLength": 3,
+    "sequenceCount": 4
+  }
+}
