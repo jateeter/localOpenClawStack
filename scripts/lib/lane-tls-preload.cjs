@@ -22,7 +22,9 @@
 //    sees the certificate.
 //
 // The lane CA is trusted through NODE_EXTRA_CA_CERTS (set by the run script),
-// which Node reads before any code runs.
+// which Node reads before any code runs. The signature list has no tls.DEFAULT_*,
+// so it is not set here: the run script points OPENSSL_CONF at
+// openssl-profile.cnf beside this file (RealityEngine_CI#1062).
 
 const fs = require('node:fs');
 const net = require('node:net');

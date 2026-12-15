@@ -148,6 +148,7 @@ Use the repo's actual scripts when present; Docker Compose state is time-sensiti
     (OpenClaw sets no suites or groups) and presents the gateway certificate on
     outbound TLS to internal peers only (the Ollama front, CDP). MCP servers use
     OpenClaw's own `mcp.servers.<name>.clientCert`/`clientKey`.
+  - The TLS signature list has no Node default to set, so `native-gateway-run.sh` points `OPENSSL_CONF` at `scripts/lib/openssl-profile.cnf`: the gateway requests and offers exactly the lifecycle library's list, server and client (RealityEngine_CI#1062). RealityEngine_CI `scripts/check-transport-signatures.py` holds the file to the library entry.
   - **Accepted deficiency:** the gateway cannot require client certificates
     (2026.10.8 has no `requestCert`), so its inbound links are TLS 1.3 without
     mTLS, compensated by the bearer token and the loopback bind

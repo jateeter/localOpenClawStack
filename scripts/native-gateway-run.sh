@@ -23,8 +23,12 @@ fi
 # (harden-config.sh writes gateway.tls), and scripts/lib/lane-tls-preload.cjs
 # holds every TLS context to the profile and presents the gateway's certificate
 # to internal mTLS peers (the Ollama front, CDP). The lane CA is trusted from the
-# start, before any code runs.
+# start, before any code runs. Node has no default for the TLS signature list, so
+# the lifecycle library's list comes from scripts/lib/openssl-profile.cnf, which
+# OpenSSL applies to every context the gateway makes, server and client
+# (RealityEngine_CI#1062).
 if [ -n "${OPENCLAW_TLS_DIR:-}" ]; then
+  export OPENSSL_CONF="$ROOT_DIR/scripts/lib/openssl-profile.cnf"
   export RE_TLS_CERT="$OPENCLAW_TLS_DIR/gateway/chain.pem"
   export RE_TLS_KEY="$OPENCLAW_TLS_DIR/gateway/key.pem"
   export NODE_EXTRA_CA_CERTS="$OPENCLAW_TLS_DIR/ca.crt"
