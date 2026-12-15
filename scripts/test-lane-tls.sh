@@ -7,12 +7,15 @@
 #      when the lane is off, and `openclaw config validate` accepts it (skipped,
 #      loudly, without openclaw on PATH).
 #   2. native-gateway.sh's LaunchAgent carries OPENCLAW_TLS_DIR only on the lane,
-#      and native-gateway-run.sh hands the gateway the preload, its certificate
-#      and the lane CA (a stub openclaw prints what it was given).
+#      and native-gateway-run.sh hands the gateway the preload, its certificate,
+#      the lane CA and the signature list's OpenSSL config (a stub openclaw
+#      prints what it was given).
 #   3. lane-tls-preload.cjs: the internal-peer rule; a server built as the
 #      gateway builds its own is held to the profile (AES-128, P-256, FFDHE and
 #      TLS 1.2 refused); outbound TLS presents the certificate to an internal
-#      mTLS peer, and not when the caller brings its own.
+#      mTLS peer, and not when the caller brings its own. With the run script's
+#      OPENSSL_CONF a server requests, and a client offers, exactly the
+#      lifecycle library's signature list (RealityEngine_CI#1062).
 #   4. docker-compose.tls.yml is valid and mounts the CDP proxy config.
 #
 # Sandboxed: a throwaway CA from the openssl CLI in a temp dir, scratch state and
@@ -104,6 +107,7 @@ echo "RE_TLS_CERT=${RE_TLS_CERT:-}"
 echo "RE_TLS_KEY=${RE_TLS_KEY:-}"
 echo "NODE_EXTRA_CA_CERTS=${NODE_EXTRA_CA_CERTS:-}"
 echo "NODE_OPTIONS=${NODE_OPTIONS:-}"
+echo "OPENSSL_CONF=${OPENSSL_CONF:-}"
 SH
 chmod +x "$STUB/openclaw"
 ENVF="$T/repo-env"; printf 'OPENCLAW_GATEWAY_TOKEN=test-token\n' > "$ENVF"
@@ -114,9 +118,10 @@ run_gw() { # copies the run script beside a .env, as the LaunchAgent runs it
 out="$(run_gw OPENCLAW_TLS_DIR="$TLS")"
 grep -qx "RE_TLS_CERT=$TLS/gateway/chain.pem" <<<"$out" && grep -qx "NODE_EXTRA_CA_CERTS=$TLS/ca.crt" <<<"$out" \
   && grep -q "^NODE_OPTIONS=--require=$T/repo/scripts/lib/lane-tls-preload.cjs" <<<"$out" \
-  && ok "on: the run script hands the gateway its certificate, the lane CA and the preload" || bad "on: run script env: $out"
+  && grep -qx "OPENSSL_CONF=$T/repo/scripts/lib/openssl-profile.cnf" <<<"$out" \
+  && ok "on: the run script hands the gateway its certificate, the lane CA, the preload and the signature list" || bad "on: run script env: $out"
 out="$(run_gw)"
-grep -qx "RE_TLS_CERT=" <<<"$out" && grep -qx "NODE_OPTIONS=" <<<"$out" \
+grep -qx "RE_TLS_CERT=" <<<"$out" && grep -qx "NODE_OPTIONS=" <<<"$out" && grep -qx "OPENSSL_CONF=" <<<"$out" \
   && ok "off: the run script adds nothing" || bad "off: run script env: $out"
 render() { env OPENCLAW_NATIVE_PLIST="$T/agent.plist" OPENCLAW_BIN="$STUB/openclaw" OPENCLAW_NODE="$NODE" \
   OPENCLAW_VERSION=0.0.0 "$@" "$ROOT_DIR/scripts/native-gateway.sh" render >/dev/null; }
@@ -178,6 +183,33 @@ got="$(env NODE_EXTRA_CA_CERTS="$TLS/ca.crt" "${LANE_ENV[@]}" "$NODE" "$T/cli.mj
 [[ "$got" == peer ]] && ok "client: a caller's own certificate is left alone" || bad "client: peer saw '$got'"
 got="$(NODE_EXTRA_CA_CERTS="$TLS/ca.crt" "$NODE" "$T/cli.mjs" lane "$mport")"
 [[ "$got" == ERR* ]] && ok "client: without the preload the same peer refuses it" || bad "client: no preload, peer saw '$got'"
+
+# The signature list (RealityEngine_CI#1062): the library entry's schemes, as the
+# OpenSSL CLI prints them. A server with the run script's OPENSSL_CONF requests
+# exactly these from a client; without it, OpenSSL's default (ML-DSA, ed448, ...).
+SIGCNF="$ROOT_DIR/scripts/lib/openssl-profile.cnf"
+WANT="ECDSA+SHA256:ECDSA+SHA384:ECDSA+SHA512:ed25519:RSA-PSS+SHA256:RSA-PSS+SHA384:RSA-PSS+SHA512:RSA+SHA256:RSA+SHA384:RSA+SHA512"
+requested() { echo | perl -e 'alarm 5; exec @ARGV' openssl s_client -connect "127.0.0.1:$1" -CAfile "$TLS/ca.crt" -tls1_3 2>&1 \
+  | sed -n 's/^Requested Signature Algorithms: //p' | tr 'A-Z' 'a-z' || true; }
+lc() { tr 'A-Z' 'a-z' <<<"$1"; }
+sport="$(start_srv mtls "${LANE_ENV[@]}" OPENSSL_CONF="$SIGCNF")"
+got="$(requested "$sport")"
+[[ "$got" == "$(lc "$WANT")" ]] && ok "server: requests exactly the library's signature list" || bad "server: requested '$got'"
+got="$(requested "$mport")"
+[[ -n "$got" && "$got" != "$(lc "$WANT")" ]] && ok "server: without OPENSSL_CONF it requests OpenSSL's default" || bad "server: no config, requested '$got'"
+cat > "$T/sig.mjs" <<JS
+import tls from "node:tls"; import fs from "node:fs";
+const s = tls.createServer({ cert: fs.readFileSync("$TLS/gateway/chain.pem"), key: fs.readFileSync("$TLS/gateway/key.pem"), minVersion: "TLSv1.3" },
+  c => { console.log(c.getSharedSigalgs().join(":")); c.end(); s.close(); });
+s.listen(0, "127.0.0.1", () => {
+  const c = tls.connect({ host: "127.0.0.1", port: s.address().port, servername: "localhost", ca: fs.readFileSync("$TLS/ca.crt") }, () => c.end());
+  c.on("error", () => {});
+});
+JS
+names() { tr ':' '\n' | sed -e 's/^Ed25519+UNDEF$/ed25519/I' -e 's/^Ed25519$/ed25519/' | tr 'A-Z' 'a-z' | sort | tr '\n' ' '; }
+want_names="$(names <<<"$WANT")"
+got="$(env OPENSSL_CONF="$SIGCNF" "$NODE" "$T/sig.mjs" | names)"
+[[ "$got" == "$want_names" ]] && ok "client: offers exactly the library's signature list" || bad "client: offered '$got'"
 
 # ── 4. the compose overlay ──────────────────────────────────────────────────
 if command -v docker >/dev/null 2>&1; then
