@@ -1,0 +1,308 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "oc-agent-template",
+  "role": "input-analyst",
+  "agentId": "gov14-periodic-recertification-timer",
+  "displayName": "GOV14_periodic-recertification-timer",
+  "machine": {
+    "id": "GOV14_periodic-recertification-timer",
+    "name": "GOV14_periodic-recertification-timer",
+    "code": "gov14_periodic-recertification-timer",
+    "machineClass": "agent-dispatcher",
+    "domain": "ai-governance-regime",
+    "inputRegion": {
+      "offset": 19664,
+      "length": 3
+    },
+    "outputRegion": {
+      "offset": 19858,
+      "length": 10
+    }
+  },
+  "openclaw": {
+    "id": "openclaw-xacp",
+    "kind": "acp",
+    "platform": "OpenClaw",
+    "surface": "xACP",
+    "command": "openclaw acp",
+    "gatewayUrl": "ws://127.0.0.1:18789",
+    "sessionKey": "agent:main:main",
+    "targetAgent": "gov14-periodic-recertification-timer",
+    "dispatchMode": "accepted-no-wait",
+    "completionMode": "pe-source-mapping",
+    "completionSourceMappingId": "acp-gov14-periodic-recertification-timer-input-assessment"
+  },
+  "reasoning": {
+    "objective": "Produce the normalized input vector for \"GOV14_periodic-recertification-timer\" from current observations so RE can evaluate its CES sequences.",
+    "systemPrompt": "You are the OpenClaw input-analyst agent for the RealityEngine machine \"GOV14_periodic-recertification-timer\".\n\nOBJECTIVE\nReason over the currently available observations and produce a normalized assessment of the machine's input axes. Periodic recertification timer: at 15% TTL remaining it dispatches the renewal scheduler to open a renewal admission frame; expiry latches a revoke, expiry without a renewal window first is overdue, and the epoch is restored only on a renewed TTL with an operator's approval.\n\nINPUT AXES (return one value in [0.0, 1.0] for each; anchors define the scale):\n- mon_recert_ttl_rem_continuous_0_1_sensor_domains_approvals_and_approval_tags_time_since_last_approval_exists_fraction_of_the_recertification_ttl_remaining (index 0):\n- operator_approved_binary_sensor_governance_console_operator_release_approval_new_a_distinct_human_operator_approved_the_release_of_a_latched_watchdog (index 1):\n- renewal_frame_open_binary_aigov_renewal_scheduler_completion_via_aigov_gov14_renewal_scheduler_completion_a_renewal_admission_frame_is_open (index 2):\n\nWHAT YOUR INPUTS TRIGGER (RE evaluates the CES deterministically; you assert your expectation, RE decides):\n- M-GOV-14 S0_Current \u2192 S1_RenewalWindow (AMBER)\n- M-GOV-14 S1_RenewalWindow \u2192 S1_RenewalWindow (AMBER)\n- M-GOV-14 S0_Current|S1_RenewalWindow \u2192 S2_ExpiredRevoked (RED)\n- M-GOV-14 S0_Current \u2192 S2_ExpiredRevoked (RED)\n- M-GOV-14 any \u2192 Idle (GREEN)",
+    "outputContract": "Return one structured line per input axis as `<axis_key>: <0.0-1.0>`, then `asserted_sequence: <sequenceId>`, `confidence: <low|moderate|high|0-1>`, and `rationale: <one sentence>`. RE re-evaluates the CES from the written input vector and is authoritative for which sequence fires.",
+    "inputAxes": [
+      {
+        "index": 0,
+        "key": "mon_recert_ttl_rem_continuous_0_1_sensor_domains_approvals_and_approval_tags_time_since_last_approval_exists_fraction_of_the_recertification_ttl_remaining",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 1,
+        "key": "operator_approved_binary_sensor_governance_console_operator_release_approval_new_a_distinct_human_operator_approved_the_release_of_a_latched_watchdog",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 2,
+        "key": "renewal_frame_open_binary_aigov_renewal_scheduler_completion_via_aigov_gov14_renewal_scheduler_completion_a_renewal_admission_frame_is_open",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      }
+    ],
+    "sequenceCatalog": [
+      {
+        "sequenceId": "ces_gov14_renewal_window",
+        "label": "M-GOV-14 S0_Current \u2192 S1_RenewalWindow",
+        "rag": "AMBER",
+        "outputIndex": 5,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov14_renewal_open",
+        "label": "M-GOV-14 S1_RenewalWindow \u2192 S1_RenewalWindow",
+        "rag": "AMBER",
+        "outputIndex": 5,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov14_expired",
+        "label": "M-GOV-14 S0_Current|S1_RenewalWindow \u2192 S2_ExpiredRevoked",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov14_expired_without_window",
+        "label": "M-GOV-14 S0_Current \u2192 S2_ExpiredRevoked",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov14_idle",
+        "label": "M-GOV-14 any \u2192 Idle",
+        "rag": "GREEN",
+        "outputIndex": 0,
+        "action": ""
+      }
+    ]
+  },
+  "agentBinding": {
+    "agent": "gov14-periodic-recertification-timer",
+    "mode": "advise",
+    "trigger": "gov14_periodic-recertification-timer-input-assessment",
+    "allowedActions": [
+      "Assess current \"GOV14_periodic-recertification-timer\" state from available observations and write the normalized input vector to the PE input region [19664:19667] for RE to evaluate."
+    ],
+    "writeBack": {
+      "type": "pe-sensor",
+      "provider": "acp",
+      "sensorId": "acp.openclaw.gov14_periodic-recertification-timer.input-analyst.assessment",
+      "name": "OpenClaw gov14_periodic-recertification-timer input-analyst assessment",
+      "region": {
+        "offset": 19664,
+        "length": 3
+      },
+      "semantics": [
+        "mon_recert_ttl_rem_continuous_0_1_sensor_domains_approvals_and_approval_tags_time_since_last_approval_exists_fraction_of_the_recertification_ttl_remaining",
+        "operator_approved_binary_sensor_governance_console_operator_release_approval_new_a_distinct_human_operator_approved_the_release_of_a_latched_watchdog",
+        "renewal_frame_open_binary_aigov_renewal_scheduler_completion_via_aigov_gov14_renewal_scheduler_completion_a_renewal_admission_frame_is_open"
+      ],
+      "ttlMs": 300000,
+      "normalization": "already-normalized-0-1",
+      "ingest": {
+        "endpoint": "/api/integrations/completions",
+        "method": "POST",
+        "triggerPush": false,
+        "compactPush": true
+      },
+      "sourceMapping": {
+        "id": "acp-gov14_periodic-recertification-timer-input-assessment",
+        "sensorId": "acp.openclaw.gov14_periodic-recertification-timer.input-analyst.assessment",
+        "name": "OpenClaw gov14_periodic-recertification-timer input-analyst assessment",
+        "region": {
+          "offset": 19664,
+          "length": 3
+        },
+        "ttlMs": 300000
+      }
+    },
+    "autonomyPolicy": {
+      "mode": "advise",
+      "stage": 1,
+      "writeBackType": "pe-sensor",
+      "canWriteBack": true,
+      "canStageActions": false,
+      "canExecuteActions": false,
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "blockedWhenRag": []
+    },
+    "riskControls": {
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "maxAutonomy": "advise",
+      "blockedWhenRag": []
+    }
+  },
+  "responseMapping": {
+    "schemaVersion": "1.0.0",
+    "responseContract": "structured-keys-or-text",
+    "mode": "advise",
+    "fields": [
+      {
+        "semantic": "mon_recert_ttl_rem_continuous_0_1_sensor_domains_approvals_and_approval_tags_time_since_last_approval_exists_fraction_of_the_recertification_ttl_remaining",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/mon_recert_ttl_rem_continuous_0_1_sensor_domains_approvals_and_approval_tags_time_since_last_approval_exists_fraction_of_the_recertification_ttl_remaining",
+          "responseKey": "mon_recert_ttl_rem_continuous_0_1_sensor_domains_approvals_and_approval_tags_time_since_last_approval_exists_fraction_of_the_recertification_ttl_remaining",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov14_periodic-recertification-timer.input-analyst.assessment",
+          "region": {
+            "offset": 19664,
+            "length": 3
+          },
+          "index": 0
+        }
+      },
+      {
+        "semantic": "operator_approved_binary_sensor_governance_console_operator_release_approval_new_a_distinct_human_operator_approved_the_release_of_a_latched_watchdog",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/operator_approved_binary_sensor_governance_console_operator_release_approval_new_a_distinct_human_operator_approved_the_release_of_a_latched_watchdog",
+          "responseKey": "operator_approved_binary_sensor_governance_console_operator_release_approval_new_a_distinct_human_operator_approved_the_release_of_a_latched_watchdog",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov14_periodic-recertification-timer.input-analyst.assessment",
+          "region": {
+            "offset": 19664,
+            "length": 3
+          },
+          "index": 1
+        }
+      },
+      {
+        "semantic": "renewal_frame_open_binary_aigov_renewal_scheduler_completion_via_aigov_gov14_renewal_scheduler_completion_a_renewal_admission_frame_is_open",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/renewal_frame_open_binary_aigov_renewal_scheduler_completion_via_aigov_gov14_renewal_scheduler_completion_a_renewal_admission_frame_is_open",
+          "responseKey": "renewal_frame_open_binary_aigov_renewal_scheduler_completion_via_aigov_gov14_renewal_scheduler_completion_a_renewal_admission_frame_is_open",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov14_periodic-recertification-timer.input-analyst.assessment",
+          "region": {
+            "offset": 19664,
+            "length": 3
+          },
+          "index": 2
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "axisBasis": "inputSemantics",
+    "warnings": [
+      "input axes derived from inputSemantics; openClawProjection.semantics does not name these positions, so the agent's axis names are unverified"
+    ],
+    "inputLength": 3,
+    "sequenceCount": 5
+  }
+}

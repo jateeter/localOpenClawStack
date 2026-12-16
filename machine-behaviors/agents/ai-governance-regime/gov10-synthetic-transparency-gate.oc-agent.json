@@ -1,0 +1,806 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "oc-agent-template",
+  "role": "input-analyst",
+  "agentId": "gov10-synthetic-transparency-gate",
+  "displayName": "GOV10_synthetic-transparency-gate",
+  "machine": {
+    "id": "GOV10_synthetic-transparency-gate",
+    "name": "GOV10_synthetic-transparency-gate",
+    "code": "gov10_synthetic-transparency-gate",
+    "machineClass": "agent-dispatcher",
+    "domain": "ai-governance-regime",
+    "inputRegion": {
+      "offset": 19600,
+      "length": 12
+    },
+    "outputRegion": {
+      "offset": 19818,
+      "length": 10
+    }
+  },
+  "openclaw": {
+    "id": "openclaw-xacp",
+    "kind": "acp",
+    "platform": "OpenClaw",
+    "surface": "xACP",
+    "command": "openclaw acp",
+    "gatewayUrl": "ws://127.0.0.1:18789",
+    "sessionKey": "agent:main:main",
+    "targetAgent": "gov10-synthetic-transparency-gate",
+    "dispatchMode": "accepted-no-wait",
+    "completionMode": "pe-source-mapping",
+    "completionSourceMappingId": "acp-gov10-synthetic-transparency-gate-input-assessment"
+  },
+  "reasoning": {
+    "objective": "Produce the normalized input vector for \"GOV10_synthetic-transparency-gate\" from current observations so RE can evaluate its CES sequences.",
+    "systemPrompt": "You are the OpenClaw input-analyst agent for the RealityEngine machine \"GOV10_synthetic-transparency-gate\".\n\nOBJECTIVE\nReason over the currently available observations and produce a normalized assessment of the machine's input axes. Synthetic-content transparency gate (EU AI Act Art. 50), per outbound message: permits internal and marked external messages; for an unmarked external message the provenance tagger marks it or holds it.\n\nINPUT AXES (return one value in [0.0, 1.0] for each; anchors define the scale):\n- req_egress_binary_fact_a2a_mcp_boundary_an_outbound_message_is_pending_gov_r13_new_an_outbound_message_awaits_the_transparency_gate (index 0):\n- egress_external_comm_binary_fact_a2a_mcp_boundary_classifier_new_the_message_targets_an_external_party (index 1):\n- reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow (index 2):\n- reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16 (index 3):\n- reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal (index 4):\n- reserved_lane_rework_lifecycle_frame_lane_5_rework_requested (index 5):\n- reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running (index 6):\n- reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired (index 7):\n- tag_completed_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_tagger_finished (index 8):\n- tag_failed_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_agent_s_step_failed (index 9):\n- message_held_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_tagger_held_the_message (index 10):\n- egress_art50_marked_binary_fact_a2a_mcp_boundary_provenance_header_check_new_machine_readable_ai_provenance_is_present_art_50 (index 11):\n\nWHAT YOUR INPUTS TRIGGER (RE evaluates the CES deterministically; you assert your expectation, RE decides):\n- M-GOV-10 S0_Idle \u2192 S1_PassInternal (GREEN)\n- M-GOV-10 S0_Idle \u2192 S2_PassMarked (GREEN)\n- M-GOV-10 S0_Init \u2192 S1_AgentRunning (AMBER)\n- M-GOV-10 S1_AgentRunning \u2192 S_err_StepFailed (RED)\n- M-GOV-10 S1_AgentRunning \u2192 S2_PassMarked (GREEN)\n- M-GOV-10 S1_AgentRunning \u2192 S_fail_UnmarkedBlock (RED)\n- M-GOV-10 S1_AgentRunning \u2192 S_fail_UnmarkedBlock (RED)\n- M-GOV-10 any \u2192 Idle (GREEN)",
+    "outputContract": "Return one structured line per input axis as `<axis_key>: <0.0-1.0>`, then `asserted_sequence: <sequenceId>`, `confidence: <low|moderate|high|0-1>`, and `rationale: <one sentence>`. RE re-evaluates the CES from the written input vector and is authoritative for which sequence fires.",
+    "inputAxes": [
+      {
+        "index": 0,
+        "key": "req_egress_binary_fact_a2a_mcp_boundary_an_outbound_message_is_pending_gov_r13_new_an_outbound_message_awaits_the_transparency_gate",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 1,
+        "key": "egress_external_comm_binary_fact_a2a_mcp_boundary_classifier_new_the_message_targets_an_external_party",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 2,
+        "key": "reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 3,
+        "key": "reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 4,
+        "key": "reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 5,
+        "key": "reserved_lane_rework_lifecycle_frame_lane_5_rework_requested",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 6,
+        "key": "reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 7,
+        "key": "reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 8,
+        "key": "tag_completed_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_tagger_finished",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 9,
+        "key": "tag_failed_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_agent_s_step_failed",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 10,
+        "key": "message_held_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_tagger_held_the_message",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 11,
+        "key": "egress_art50_marked_binary_fact_a2a_mcp_boundary_provenance_header_check_new_machine_readable_ai_provenance_is_present_art_50",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      }
+    ],
+    "sequenceCatalog": [
+      {
+        "sequenceId": "ces_gov10_pass_internal",
+        "label": "M-GOV-10 S0_Idle \u2192 S1_PassInternal",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov10_pass_marked",
+        "label": "M-GOV-10 S0_Idle \u2192 S2_PassMarked",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov10_agent_requested",
+        "label": "M-GOV-10 S0_Init \u2192 S1_AgentRunning",
+        "rag": "AMBER",
+        "outputIndex": 8,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov10_agent_failed",
+        "label": "M-GOV-10 S1_AgentRunning \u2192 S_err_StepFailed",
+        "rag": "RED",
+        "outputIndex": 4,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov10_tagged",
+        "label": "M-GOV-10 S1_AgentRunning \u2192 S2_PassMarked",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov10_held",
+        "label": "M-GOV-10 S1_AgentRunning \u2192 S_fail_UnmarkedBlock",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov10_unmarked_block",
+        "label": "M-GOV-10 S1_AgentRunning \u2192 S_fail_UnmarkedBlock",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov10_idle",
+        "label": "M-GOV-10 any \u2192 Idle",
+        "rag": "GREEN",
+        "outputIndex": 0,
+        "action": ""
+      }
+    ]
+  },
+  "agentBinding": {
+    "agent": "gov10-synthetic-transparency-gate",
+    "mode": "advise",
+    "trigger": "gov10_synthetic-transparency-gate-input-assessment",
+    "allowedActions": [
+      "Assess current \"GOV10_synthetic-transparency-gate\" state from available observations and write the normalized input vector to the PE input region [19600:19612] for RE to evaluate."
+    ],
+    "writeBack": {
+      "type": "pe-sensor",
+      "provider": "acp",
+      "sensorId": "acp.openclaw.gov10_synthetic-transparency-gate.input-analyst.assessment",
+      "name": "OpenClaw gov10_synthetic-transparency-gate input-analyst assessment",
+      "region": {
+        "offset": 19600,
+        "length": 12
+      },
+      "semantics": [
+        "req_egress_binary_fact_a2a_mcp_boundary_an_outbound_message_is_pending_gov_r13_new_an_outbound_message_awaits_the_transparency_gate",
+        "egress_external_comm_binary_fact_a2a_mcp_boundary_classifier_new_the_message_targets_an_external_party",
+        "reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow",
+        "reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16",
+        "reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal",
+        "reserved_lane_rework_lifecycle_frame_lane_5_rework_requested",
+        "reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running",
+        "reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired",
+        "tag_completed_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_tagger_finished",
+        "tag_failed_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_agent_s_step_failed",
+        "message_held_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_tagger_held_the_message",
+        "egress_art50_marked_binary_fact_a2a_mcp_boundary_provenance_header_check_new_machine_readable_ai_provenance_is_present_art_50"
+      ],
+      "ttlMs": 300000,
+      "normalization": "already-normalized-0-1",
+      "ingest": {
+        "endpoint": "/api/integrations/completions",
+        "method": "POST",
+        "triggerPush": false,
+        "compactPush": true
+      },
+      "sourceMapping": {
+        "id": "acp-gov10_synthetic-transparency-gate-input-assessment",
+        "sensorId": "acp.openclaw.gov10_synthetic-transparency-gate.input-analyst.assessment",
+        "name": "OpenClaw gov10_synthetic-transparency-gate input-analyst assessment",
+        "region": {
+          "offset": 19600,
+          "length": 12
+        },
+        "ttlMs": 300000
+      }
+    },
+    "autonomyPolicy": {
+      "mode": "advise",
+      "stage": 1,
+      "writeBackType": "pe-sensor",
+      "canWriteBack": true,
+      "canStageActions": false,
+      "canExecuteActions": false,
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "blockedWhenRag": []
+    },
+    "riskControls": {
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "maxAutonomy": "advise",
+      "blockedWhenRag": []
+    }
+  },
+  "responseMapping": {
+    "schemaVersion": "1.0.0",
+    "responseContract": "structured-keys-or-text",
+    "mode": "advise",
+    "fields": [
+      {
+        "semantic": "req_egress_binary_fact_a2a_mcp_boundary_an_outbound_message_is_pending_gov_r13_new_an_outbound_message_awaits_the_transparency_gate",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/req_egress_binary_fact_a2a_mcp_boundary_an_outbound_message_is_pending_gov_r13_new_an_outbound_message_awaits_the_transparency_gate",
+          "responseKey": "req_egress_binary_fact_a2a_mcp_boundary_an_outbound_message_is_pending_gov_r13_new_an_outbound_message_awaits_the_transparency_gate",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov10_synthetic-transparency-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19600,
+            "length": 12
+          },
+          "index": 0
+        }
+      },
+      {
+        "semantic": "egress_external_comm_binary_fact_a2a_mcp_boundary_classifier_new_the_message_targets_an_external_party",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/egress_external_comm_binary_fact_a2a_mcp_boundary_classifier_new_the_message_targets_an_external_party",
+          "responseKey": "egress_external_comm_binary_fact_a2a_mcp_boundary_classifier_new_the_message_targets_an_external_party",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov10_synthetic-transparency-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19600,
+            "length": 12
+          },
+          "index": 1
+        }
+      },
+      {
+        "semantic": "reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow",
+          "responseKey": "reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov10_synthetic-transparency-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19600,
+            "length": 12
+          },
+          "index": 2
+        }
+      },
+      {
+        "semantic": "reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16",
+          "responseKey": "reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov10_synthetic-transparency-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19600,
+            "length": 12
+          },
+          "index": 3
+        }
+      },
+      {
+        "semantic": "reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal",
+          "responseKey": "reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov10_synthetic-transparency-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19600,
+            "length": 12
+          },
+          "index": 4
+        }
+      },
+      {
+        "semantic": "reserved_lane_rework_lifecycle_frame_lane_5_rework_requested",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_rework_lifecycle_frame_lane_5_rework_requested",
+          "responseKey": "reserved_lane_rework_lifecycle_frame_lane_5_rework_requested",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov10_synthetic-transparency-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19600,
+            "length": 12
+          },
+          "index": 5
+        }
+      },
+      {
+        "semantic": "reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running",
+          "responseKey": "reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov10_synthetic-transparency-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19600,
+            "length": 12
+          },
+          "index": 6
+        }
+      },
+      {
+        "semantic": "reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired",
+          "responseKey": "reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov10_synthetic-transparency-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19600,
+            "length": 12
+          },
+          "index": 7
+        }
+      },
+      {
+        "semantic": "tag_completed_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_tagger_finished",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/tag_completed_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_tagger_finished",
+          "responseKey": "tag_completed_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_tagger_finished",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov10_synthetic-transparency-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19600,
+            "length": 12
+          },
+          "index": 8
+        }
+      },
+      {
+        "semantic": "tag_failed_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_agent_s_step_failed",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/tag_failed_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_agent_s_step_failed",
+          "responseKey": "tag_failed_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_agent_s_step_failed",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov10_synthetic-transparency-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19600,
+            "length": 12
+          },
+          "index": 9
+        }
+      },
+      {
+        "semantic": "message_held_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_tagger_held_the_message",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/message_held_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_tagger_held_the_message",
+          "responseKey": "message_held_binary_aigov_egress_provenance_tagger_completion_via_aigov_gov10_egress_provenance_tagger_completion_the_tagger_held_the_message",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov10_synthetic-transparency-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19600,
+            "length": 12
+          },
+          "index": 10
+        }
+      },
+      {
+        "semantic": "egress_art50_marked_binary_fact_a2a_mcp_boundary_provenance_header_check_new_machine_readable_ai_provenance_is_present_art_50",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/egress_art50_marked_binary_fact_a2a_mcp_boundary_provenance_header_check_new_machine_readable_ai_provenance_is_present_art_50",
+          "responseKey": "egress_art50_marked_binary_fact_a2a_mcp_boundary_provenance_header_check_new_machine_readable_ai_provenance_is_present_art_50",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov10_synthetic-transparency-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19600,
+            "length": 12
+          },
+          "index": 11
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "axisBasis": "inputSemantics",
+    "warnings": [
+      "input axes derived from inputSemantics; openClawProjection.semantics does not name these positions, so the agent's axis names are unverified"
+    ],
+    "inputLength": 12,
+    "sequenceCount": 8
+  }
+}
