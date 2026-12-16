@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "oc-agent-template",
+  "role": "input-analyst",
+  "agentId": "gov09-near-miss-backlog-enforcer",
+  "displayName": "GOV09_near-miss-backlog-enforcer",
+  "machine": {
+    "id": "GOV09_near-miss-backlog-enforcer",
+    "name": "GOV09_near-miss-backlog-enforcer",
+    "code": "gov09_near-miss-backlog-enforcer",
+    "machineClass": "agent-dispatcher",
+    "domain": "ai-governance-regime",
+    "inputRegion": {
+      "offset": 19584,
+      "length": 2
+    },
+    "outputRegion": {
+      "offset": 19808,
+      "length": 10
+    }
+  },
+  "openclaw": {
+    "id": "openclaw-xacp",
+    "kind": "acp",
+    "platform": "OpenClaw",
+    "surface": "xACP",
+    "command": "openclaw acp",
+    "gatewayUrl": "ws://127.0.0.1:18789",
+    "sessionKey": "agent:main:main",
+    "targetAgent": "gov09-near-miss-backlog-enforcer",
+    "dispatchMode": "accepted-no-wait",
+    "completionMode": "pe-source-mapping",
+    "completionSourceMappingId": "acp-gov09-near-miss-backlog-enforcer-input-assessment"
+  },
+  "reasoning": {
+    "objective": "Produce the normalized input vector for \"GOV09_near-miss-backlog-enforcer\" from current observations so RE can evaluate its CES sequences.",
+    "systemPrompt": "You are the OpenClaw input-analyst agent for the RealityEngine machine \"GOV09_near-miss-backlog-enforcer\".\n\nOBJECTIVE\nReason over the currently available observations and produce a normalized assessment of the machine's input axes. Near-miss backlog enforcer with hysteresis: halts promotion on a sustained backlog of 0.80 of ring capacity, dispatches near-miss triage, and holds until the backlog falls below 0.50.\n\nINPUT AXES (return one value in [0.0, 1.0] for each; anchors define the scale):\n- mon_nearmiss_backlog_continuous_0_1_sensor_near_miss_k_line_classification_over_engine_k_line_histories_partial_unresolved_near_miss_k_lines_relative_to_ring_capacity (index 0):\n- triage_completed_binary_aigov_near_miss_triage_completion_via_aigov_gov09_near_miss_triage_completion_the_triage_pass_is_complete (index 1):\n\nWHAT YOUR INPUTS TRIGGER (RE evaluates the CES deterministically; you assert your expectation, RE decides):\n- M-GOV-09 S0_Nominal \u2192 S1_BacklogThreshold (RED)\n- M-GOV-09 any \u2192 Idle (GREEN)",
+    "outputContract": "Return one structured line per input axis as `<axis_key>: <0.0-1.0>`, then `asserted_sequence: <sequenceId>`, `confidence: <low|moderate|high|0-1>`, and `rationale: <one sentence>`. RE re-evaluates the CES from the written input vector and is authoritative for which sequence fires.",
+    "inputAxes": [
+      {
+        "index": 0,
+        "key": "mon_nearmiss_backlog_continuous_0_1_sensor_near_miss_k_line_classification_over_engine_k_line_histories_partial_unresolved_near_miss_k_lines_relative_to_ring_capacity",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 1,
+        "key": "triage_completed_binary_aigov_near_miss_triage_completion_via_aigov_gov09_near_miss_triage_completion_the_triage_pass_is_complete",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      }
+    ],
+    "sequenceCatalog": [
+      {
+        "sequenceId": "ces_gov09_backlog",
+        "label": "M-GOV-09 S0_Nominal \u2192 S1_BacklogThreshold",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov09_idle",
+        "label": "M-GOV-09 any \u2192 Idle",
+        "rag": "GREEN",
+        "outputIndex": 0,
+        "action": ""
+      }
+    ]
+  },
+  "agentBinding": {
+    "agent": "gov09-near-miss-backlog-enforcer",
+    "mode": "advise",
+    "trigger": "gov09_near-miss-backlog-enforcer-input-assessment",
+    "allowedActions": [
+      "Assess current \"GOV09_near-miss-backlog-enforcer\" state from available observations and write the normalized input vector to the PE input region [19584:19586] for RE to evaluate."
+    ],
+    "writeBack": {
+      "type": "pe-sensor",
+      "provider": "acp",
+      "sensorId": "acp.openclaw.gov09_near-miss-backlog-enforcer.input-analyst.assessment",
+      "name": "OpenClaw gov09_near-miss-backlog-enforcer input-analyst assessment",
+      "region": {
+        "offset": 19584,
+        "length": 2
+      },
+      "semantics": [
+        "mon_nearmiss_backlog_continuous_0_1_sensor_near_miss_k_line_classification_over_engine_k_line_histories_partial_unresolved_near_miss_k_lines_relative_to_ring_capacity",
+        "triage_completed_binary_aigov_near_miss_triage_completion_via_aigov_gov09_near_miss_triage_completion_the_triage_pass_is_complete"
+      ],
+      "ttlMs": 300000,
+      "normalization": "already-normalized-0-1",
+      "ingest": {
+        "endpoint": "/api/integrations/completions",
+        "method": "POST",
+        "triggerPush": false,
+        "compactPush": true
+      },
+      "sourceMapping": {
+        "id": "acp-gov09_near-miss-backlog-enforcer-input-assessment",
+        "sensorId": "acp.openclaw.gov09_near-miss-backlog-enforcer.input-analyst.assessment",
+        "name": "OpenClaw gov09_near-miss-backlog-enforcer input-analyst assessment",
+        "region": {
+          "offset": 19584,
+          "length": 2
+        },
+        "ttlMs": 300000
+      }
+    },
+    "autonomyPolicy": {
+      "mode": "advise",
+      "stage": 1,
+      "writeBackType": "pe-sensor",
+      "canWriteBack": true,
+      "canStageActions": false,
+      "canExecuteActions": false,
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "blockedWhenRag": []
+    },
+    "riskControls": {
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "maxAutonomy": "advise",
+      "blockedWhenRag": []
+    }
+  },
+  "responseMapping": {
+    "schemaVersion": "1.0.0",
+    "responseContract": "structured-keys-or-text",
+    "mode": "advise",
+    "fields": [
+      {
+        "semantic": "mon_nearmiss_backlog_continuous_0_1_sensor_near_miss_k_line_classification_over_engine_k_line_histories_partial_unresolved_near_miss_k_lines_relative_to_ring_capacity",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/mon_nearmiss_backlog_continuous_0_1_sensor_near_miss_k_line_classification_over_engine_k_line_histories_partial_unresolved_near_miss_k_lines_relative_to_ring_capacity",
+          "responseKey": "mon_nearmiss_backlog_continuous_0_1_sensor_near_miss_k_line_classification_over_engine_k_line_histories_partial_unresolved_near_miss_k_lines_relative_to_ring_capacity",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov09_near-miss-backlog-enforcer.input-analyst.assessment",
+          "region": {
+            "offset": 19584,
+            "length": 2
+          },
+          "index": 0
+        }
+      },
+      {
+        "semantic": "triage_completed_binary_aigov_near_miss_triage_completion_via_aigov_gov09_near_miss_triage_completion_the_triage_pass_is_complete",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/triage_completed_binary_aigov_near_miss_triage_completion_via_aigov_gov09_near_miss_triage_completion_the_triage_pass_is_complete",
+          "responseKey": "triage_completed_binary_aigov_near_miss_triage_completion_via_aigov_gov09_near_miss_triage_completion_the_triage_pass_is_complete",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov09_near-miss-backlog-enforcer.input-analyst.assessment",
+          "region": {
+            "offset": 19584,
+            "length": 2
+          },
+          "index": 1
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "axisBasis": "inputSemantics",
+    "warnings": [
+      "input axes derived from inputSemantics; openClawProjection.semantics does not name these positions, so the agent's axis names are unverified"
+    ],
+    "inputLength": 2,
+    "sequenceCount": 2
+  }
+}

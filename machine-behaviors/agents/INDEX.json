@@ -1,7 +1,8 @@
 {
-  "total": 1558,
+  "total": 1576,
   "byDomain": {
     "agriculture": 71,
+    "ai-governance-regime": 18,
     "ai-services": 9,
     "built-space": 165,
     "community-services": 113,
@@ -21,8 +22,8 @@
     "conformsTo": "RealityEngine_Machines corpus-exit-v2.0 (docs/CORPUS_EXIT_CRITERIA.md \u00a73.7)",
     "corpus": {
       "algorithm": "sha256/relfile-sorted-v1",
-      "machineCount": 1563,
-      "digest": "sha256:0dccb56b941964f3a1a6898d1d4ad3876f80d1be4e92a3b2d4a961c1390e03bf"
+      "machineCount": 1581,
+      "digest": "sha256:b298fcd1f37c9ff25b16fa56a58d71f511b4fc4abff3c0b8cfec5a142fc06cb6"
     },
     "skippedConformanceFixtures": [
       "ArbitrationProviderPeer",
@@ -1097,6 +1098,276 @@
       },
       "axisBasis": "openClawProjection",
       "path": "agriculture/ag-zone-temperature-controller.oc-agent.json"
+    },
+    {
+      "machineId": "GOV00_governance-verdict-aggregator",
+      "machineName": "GOV00_governance-verdict-aggregator",
+      "code": "gov00_governance-verdict-aggregator",
+      "agentId": "gov00-governance-verdict-aggregator",
+      "domain": "ai-governance-regime",
+      "machineClass": "bridge",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19898,
+        "length": 24
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov00-governance-verdict-aggregator.oc-agent.json"
+    },
+    {
+      "machineId": "GOV01_impact-dossier-lifecycle",
+      "machineName": "GOV01_impact-dossier-lifecycle",
+      "code": "gov01_impact-dossier-lifecycle",
+      "agentId": "gov01-impact-dossier-lifecycle",
+      "domain": "ai-governance-regime",
+      "machineClass": "agent-dispatcher",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19456,
+        "length": 16
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov01-impact-dossier-lifecycle.oc-agent.json"
+    },
+    {
+      "machineId": "GOV02_task-sufficiency-gate",
+      "machineName": "GOV02_task-sufficiency-gate",
+      "code": "gov02_task-sufficiency-gate",
+      "agentId": "gov02-task-sufficiency-gate",
+      "domain": "ai-governance-regime",
+      "machineClass": "agent-dispatcher",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19472,
+        "length": 12
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov02-task-sufficiency-gate.oc-agent.json"
+    },
+    {
+      "machineId": "GOV03_socio-technical-bias-audit",
+      "machineName": "GOV03_socio-technical-bias-audit",
+      "code": "gov03_socio-technical-bias-audit",
+      "agentId": "gov03-socio-technical-bias-audit",
+      "domain": "ai-governance-regime",
+      "machineClass": "agent-dispatcher",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19488,
+        "length": 11
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov03-socio-technical-bias-audit.oc-agent.json"
+    },
+    {
+      "machineId": "GOV04_rule-epoch-promotion",
+      "machineName": "GOV04_rule-epoch-promotion",
+      "code": "gov04_rule-epoch-promotion",
+      "agentId": "gov04-rule-epoch-promotion",
+      "domain": "ai-governance-regime",
+      "machineClass": "agent-dispatcher",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19504,
+        "length": 13
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov04-rule-epoch-promotion.oc-agent.json"
+    },
+    {
+      "machineId": "GOV05_aibom-provenance-pin",
+      "machineName": "GOV05_aibom-provenance-pin",
+      "code": "gov05_aibom-provenance-pin",
+      "agentId": "gov05-aibom-provenance-pin",
+      "domain": "ai-governance-regime",
+      "machineClass": "agent-dispatcher",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19520,
+        "length": 12
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov05-aibom-provenance-pin.oc-agent.json"
+    },
+    {
+      "machineId": "GOV06_quorum-consensus-monitor",
+      "machineName": "GOV06_quorum-consensus-monitor",
+      "code": "gov06_quorum-consensus-monitor",
+      "agentId": "gov06-quorum-consensus-monitor",
+      "domain": "ai-governance-regime",
+      "machineClass": "agent-dispatcher",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19536,
+        "length": 9
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov06-quorum-consensus-monitor.oc-agent.json"
+    },
+    {
+      "machineId": "GOV07_exposure-budget-watchdog",
+      "machineName": "GOV07_exposure-budget-watchdog",
+      "code": "gov07_exposure-budget-watchdog",
+      "agentId": "gov07-exposure-budget-watchdog",
+      "domain": "ai-governance-regime",
+      "machineClass": "agent-dispatcher",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19552,
+        "length": 5
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov07-exposure-budget-watchdog.oc-agent.json"
+    },
+    {
+      "machineId": "GOV08_latency-gate-sentinel",
+      "machineName": "GOV08_latency-gate-sentinel",
+      "code": "gov08_latency-gate-sentinel",
+      "agentId": "gov08-latency-gate-sentinel",
+      "domain": "ai-governance-regime",
+      "machineClass": "signal-monitor",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19568,
+        "length": 2
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov08-latency-gate-sentinel.oc-agent.json"
+    },
+    {
+      "machineId": "GOV09_near-miss-backlog-enforcer",
+      "machineName": "GOV09_near-miss-backlog-enforcer",
+      "code": "gov09_near-miss-backlog-enforcer",
+      "agentId": "gov09-near-miss-backlog-enforcer",
+      "domain": "ai-governance-regime",
+      "machineClass": "agent-dispatcher",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19584,
+        "length": 2
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov09-near-miss-backlog-enforcer.oc-agent.json"
+    },
+    {
+      "machineId": "GOV10_synthetic-transparency-gate",
+      "machineName": "GOV10_synthetic-transparency-gate",
+      "code": "gov10_synthetic-transparency-gate",
+      "agentId": "gov10-synthetic-transparency-gate",
+      "domain": "ai-governance-regime",
+      "machineClass": "agent-dispatcher",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19600,
+        "length": 12
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov10-synthetic-transparency-gate.oc-agent.json"
+    },
+    {
+      "machineId": "GOV11_human-review-anti-bias-gate",
+      "machineName": "GOV11_human-review-anti-bias-gate",
+      "code": "gov11_human-review-anti-bias-gate",
+      "agentId": "gov11-human-review-anti-bias-gate",
+      "domain": "ai-governance-regime",
+      "machineClass": "agent-dispatcher",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19616,
+        "length": 10
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov11-human-review-anti-bias-gate.oc-agent.json"
+    },
+    {
+      "machineId": "GOV12_serious-incident-responder",
+      "machineName": "GOV12_serious-incident-responder",
+      "code": "gov12_serious-incident-responder",
+      "agentId": "gov12-serious-incident-responder",
+      "domain": "ai-governance-regime",
+      "machineClass": "agent-dispatcher",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19632,
+        "length": 11
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov12-serious-incident-responder.oc-agent.json"
+    },
+    {
+      "machineId": "GOV13_control-crosswalk-assembler",
+      "machineName": "GOV13_control-crosswalk-assembler",
+      "code": "gov13_control-crosswalk-assembler",
+      "agentId": "gov13-control-crosswalk-assembler",
+      "domain": "ai-governance-regime",
+      "machineClass": "agent-dispatcher",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19648,
+        "length": 15
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov13-control-crosswalk-assembler.oc-agent.json"
+    },
+    {
+      "machineId": "GOV14_periodic-recertification-timer",
+      "machineName": "GOV14_periodic-recertification-timer",
+      "code": "gov14_periodic-recertification-timer",
+      "agentId": "gov14-periodic-recertification-timer",
+      "domain": "ai-governance-regime",
+      "machineClass": "agent-dispatcher",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19664,
+        "length": 3
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov14-periodic-recertification-timer.oc-agent.json"
+    },
+    {
+      "machineId": "GOV15_break-glass-emergency-override",
+      "machineName": "GOV15_break-glass-emergency-override",
+      "code": "gov15_break-glass-emergency-override",
+      "agentId": "gov15-break-glass-emergency-override",
+      "domain": "ai-governance-regime",
+      "machineClass": "agent-dispatcher",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19680,
+        "length": 15
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov15-break-glass-emergency-override.oc-agent.json"
+    },
+    {
+      "machineId": "GOV16_cross-domain-delegation-cap",
+      "machineName": "GOV16_cross-domain-delegation-cap",
+      "code": "gov16_cross-domain-delegation-cap",
+      "agentId": "gov16-cross-domain-delegation-cap",
+      "domain": "ai-governance-regime",
+      "machineClass": "agent-dispatcher",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19696,
+        "length": 5
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov16-cross-domain-delegation-cap.oc-agent.json"
+    },
+    {
+      "machineId": "GOV17_quorum-key-revocation-lifecycle",
+      "machineName": "GOV17_quorum-key-revocation-lifecycle",
+      "code": "gov17_quorum-key-revocation-lifecycle",
+      "agentId": "gov17-quorum-key-revocation-lifecycle",
+      "domain": "ai-governance-regime",
+      "machineClass": "agent-dispatcher",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19712,
+        "length": 12
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-governance-regime/gov17-quorum-key-revocation-lifecycle.oc-agent.json"
     },
     {
       "machineId": "AgYieldOptimizationAI",

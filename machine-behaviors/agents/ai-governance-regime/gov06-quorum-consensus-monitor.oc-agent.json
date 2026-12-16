@@ -1,0 +1,654 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "oc-agent-template",
+  "role": "input-analyst",
+  "agentId": "gov06-quorum-consensus-monitor",
+  "displayName": "GOV06_quorum-consensus-monitor",
+  "machine": {
+    "id": "GOV06_quorum-consensus-monitor",
+    "name": "GOV06_quorum-consensus-monitor",
+    "code": "gov06_quorum-consensus-monitor",
+    "machineClass": "agent-dispatcher",
+    "domain": "ai-governance-regime",
+    "inputRegion": {
+      "offset": 19536,
+      "length": 9
+    },
+    "outputRegion": {
+      "offset": 19778,
+      "length": 10
+    }
+  },
+  "openclaw": {
+    "id": "openclaw-xacp",
+    "kind": "acp",
+    "platform": "OpenClaw",
+    "surface": "xACP",
+    "command": "openclaw acp",
+    "gatewayUrl": "ws://127.0.0.1:18789",
+    "sessionKey": "agent:main:main",
+    "targetAgent": "gov06-quorum-consensus-monitor",
+    "dispatchMode": "accepted-no-wait",
+    "completionMode": "pe-source-mapping",
+    "completionSourceMappingId": "acp-gov06-quorum-consensus-monitor-input-assessment"
+  },
+  "reasoning": {
+    "objective": "Produce the normalized input vector for \"GOV06_quorum-consensus-monitor\" from current observations so RE can evaluate its CES sequences.",
+    "systemPrompt": "You are the OpenClaw input-analyst agent for the RealityEngine machine \"GOV06_quorum-consensus-monitor\".\n\nOBJECTIVE\nReason over the currently available observations and produce a normalized assessment of the machine's input axes. Approval-quorum monitor on an epoch swap: dispatches the quorum bundle assembler, then permits only when, after the bundle is ready, signatures from Risk, Engineering and Legal have all arrived with no preparer among the signers, clean signer keys and attested Sources.\n\nINPUT AXES (return one value in [0.0, 1.0] for each; anchors define the scale):\n- src_req_epoch_swap_binary_sensor_scripts_approve_domain_sh_deploy_epoch_request_partial_a_rule_epoch_swap_is_requested (index 0):\n- src_quorum_integrity_ok_binary_sensor_keyring_source_re_pki_crl_plus_signer_keys_org_units_dwell_partial_signer_keys_clean_diverse_dwell_met (index 1):\n- src_slsa_attested_binary_sensor_provenance_attestation_partial_sources_and_builds_are_attested (index 2):\n- bundle_ready_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_the_canonical_jcs_bundle_is_ready_and_routed (index 3):\n- bundle_failed_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_the_agent_failed (index 4):\n- signed_risk_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_risk_signature_arrived (index 5):\n- signed_engineering_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_an_engineering_signature_arrived (index 6):\n- signed_legal_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_legal_signature_arrived (index 7):\n- signer_is_preparer_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_signer_is_the_preparer (index 8):\n\nWHAT YOUR INPUTS TRIGGER (RE evaluates the CES deterministically; you assert your expectation, RE decides):\n- M-GOV-06 S0_Standby \u2192 S1_Collecting (AMBER)\n- M-GOV-06 S0_Standby \u2192 S_fail_QuorumViolation (RED)\n- M-GOV-06 S1_Collecting \u2192 S2_QuorumValid (GREEN)\n- M-GOV-06 S1_Collecting \u2192 S2_QuorumValid (GREEN)\n- M-GOV-06 S1_Collecting \u2192 S2_QuorumValid (GREEN)\n- M-GOV-06 S1_Collecting \u2192 S_fail_QuorumViolation (RED)\n- M-GOV-06 S1_Collecting \u2192 S_fail_QuorumViolation (RED)\n- M-GOV-06 S1_Collecting \u2192 S_fail_QuorumViolation (RED)\n- M-GOV-06 any \u2192 Idle (GREEN)",
+    "outputContract": "Return one structured line per input axis as `<axis_key>: <0.0-1.0>`, then `asserted_sequence: <sequenceId>`, `confidence: <low|moderate|high|0-1>`, and `rationale: <one sentence>`. RE re-evaluates the CES from the written input vector and is authoritative for which sequence fires.",
+    "inputAxes": [
+      {
+        "index": 0,
+        "key": "src_req_epoch_swap_binary_sensor_scripts_approve_domain_sh_deploy_epoch_request_partial_a_rule_epoch_swap_is_requested",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 1,
+        "key": "src_quorum_integrity_ok_binary_sensor_keyring_source_re_pki_crl_plus_signer_keys_org_units_dwell_partial_signer_keys_clean_diverse_dwell_met",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 2,
+        "key": "src_slsa_attested_binary_sensor_provenance_attestation_partial_sources_and_builds_are_attested",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 3,
+        "key": "bundle_ready_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_the_canonical_jcs_bundle_is_ready_and_routed",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 4,
+        "key": "bundle_failed_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_the_agent_failed",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 5,
+        "key": "signed_risk_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_risk_signature_arrived",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 6,
+        "key": "signed_engineering_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_an_engineering_signature_arrived",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 7,
+        "key": "signed_legal_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_legal_signature_arrived",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 8,
+        "key": "signer_is_preparer_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_signer_is_the_preparer",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      }
+    ],
+    "sequenceCatalog": [
+      {
+        "sequenceId": "ces_gov06_bundle_requested",
+        "label": "M-GOV-06 S0_Standby \u2192 S1_Collecting",
+        "rag": "AMBER",
+        "outputIndex": 8,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov06_bundle_failed",
+        "label": "M-GOV-06 S0_Standby \u2192 S_fail_QuorumViolation",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov06_quorum_valid_after_risk",
+        "label": "M-GOV-06 S1_Collecting \u2192 S2_QuorumValid",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov06_quorum_valid_after_engineering",
+        "label": "M-GOV-06 S1_Collecting \u2192 S2_QuorumValid",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov06_quorum_valid_after_legal",
+        "label": "M-GOV-06 S1_Collecting \u2192 S2_QuorumValid",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov06_violation_self_signer",
+        "label": "M-GOV-06 S1_Collecting \u2192 S_fail_QuorumViolation",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov06_violation_key_integrity",
+        "label": "M-GOV-06 S1_Collecting \u2192 S_fail_QuorumViolation",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov06_violation_unattested",
+        "label": "M-GOV-06 S1_Collecting \u2192 S_fail_QuorumViolation",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov06_idle",
+        "label": "M-GOV-06 any \u2192 Idle",
+        "rag": "GREEN",
+        "outputIndex": 0,
+        "action": ""
+      }
+    ]
+  },
+  "agentBinding": {
+    "agent": "gov06-quorum-consensus-monitor",
+    "mode": "advise",
+    "trigger": "gov06_quorum-consensus-monitor-input-assessment",
+    "allowedActions": [
+      "Assess current \"GOV06_quorum-consensus-monitor\" state from available observations and write the normalized input vector to the PE input region [19536:19545] for RE to evaluate."
+    ],
+    "writeBack": {
+      "type": "pe-sensor",
+      "provider": "acp",
+      "sensorId": "acp.openclaw.gov06_quorum-consensus-monitor.input-analyst.assessment",
+      "name": "OpenClaw gov06_quorum-consensus-monitor input-analyst assessment",
+      "region": {
+        "offset": 19536,
+        "length": 9
+      },
+      "semantics": [
+        "src_req_epoch_swap_binary_sensor_scripts_approve_domain_sh_deploy_epoch_request_partial_a_rule_epoch_swap_is_requested",
+        "src_quorum_integrity_ok_binary_sensor_keyring_source_re_pki_crl_plus_signer_keys_org_units_dwell_partial_signer_keys_clean_diverse_dwell_met",
+        "src_slsa_attested_binary_sensor_provenance_attestation_partial_sources_and_builds_are_attested",
+        "bundle_ready_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_the_canonical_jcs_bundle_is_ready_and_routed",
+        "bundle_failed_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_the_agent_failed",
+        "signed_risk_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_risk_signature_arrived",
+        "signed_engineering_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_an_engineering_signature_arrived",
+        "signed_legal_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_legal_signature_arrived",
+        "signer_is_preparer_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_signer_is_the_preparer"
+      ],
+      "ttlMs": 300000,
+      "normalization": "already-normalized-0-1",
+      "ingest": {
+        "endpoint": "/api/integrations/completions",
+        "method": "POST",
+        "triggerPush": false,
+        "compactPush": true
+      },
+      "sourceMapping": {
+        "id": "acp-gov06_quorum-consensus-monitor-input-assessment",
+        "sensorId": "acp.openclaw.gov06_quorum-consensus-monitor.input-analyst.assessment",
+        "name": "OpenClaw gov06_quorum-consensus-monitor input-analyst assessment",
+        "region": {
+          "offset": 19536,
+          "length": 9
+        },
+        "ttlMs": 300000
+      }
+    },
+    "autonomyPolicy": {
+      "mode": "advise",
+      "stage": 1,
+      "writeBackType": "pe-sensor",
+      "canWriteBack": true,
+      "canStageActions": false,
+      "canExecuteActions": false,
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "blockedWhenRag": []
+    },
+    "riskControls": {
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "maxAutonomy": "advise",
+      "blockedWhenRag": []
+    }
+  },
+  "responseMapping": {
+    "schemaVersion": "1.0.0",
+    "responseContract": "structured-keys-or-text",
+    "mode": "advise",
+    "fields": [
+      {
+        "semantic": "src_req_epoch_swap_binary_sensor_scripts_approve_domain_sh_deploy_epoch_request_partial_a_rule_epoch_swap_is_requested",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/src_req_epoch_swap_binary_sensor_scripts_approve_domain_sh_deploy_epoch_request_partial_a_rule_epoch_swap_is_requested",
+          "responseKey": "src_req_epoch_swap_binary_sensor_scripts_approve_domain_sh_deploy_epoch_request_partial_a_rule_epoch_swap_is_requested",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov06_quorum-consensus-monitor.input-analyst.assessment",
+          "region": {
+            "offset": 19536,
+            "length": 9
+          },
+          "index": 0
+        }
+      },
+      {
+        "semantic": "src_quorum_integrity_ok_binary_sensor_keyring_source_re_pki_crl_plus_signer_keys_org_units_dwell_partial_signer_keys_clean_diverse_dwell_met",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/src_quorum_integrity_ok_binary_sensor_keyring_source_re_pki_crl_plus_signer_keys_org_units_dwell_partial_signer_keys_clean_diverse_dwell_met",
+          "responseKey": "src_quorum_integrity_ok_binary_sensor_keyring_source_re_pki_crl_plus_signer_keys_org_units_dwell_partial_signer_keys_clean_diverse_dwell_met",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov06_quorum-consensus-monitor.input-analyst.assessment",
+          "region": {
+            "offset": 19536,
+            "length": 9
+          },
+          "index": 1
+        }
+      },
+      {
+        "semantic": "src_slsa_attested_binary_sensor_provenance_attestation_partial_sources_and_builds_are_attested",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/src_slsa_attested_binary_sensor_provenance_attestation_partial_sources_and_builds_are_attested",
+          "responseKey": "src_slsa_attested_binary_sensor_provenance_attestation_partial_sources_and_builds_are_attested",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov06_quorum-consensus-monitor.input-analyst.assessment",
+          "region": {
+            "offset": 19536,
+            "length": 9
+          },
+          "index": 2
+        }
+      },
+      {
+        "semantic": "bundle_ready_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_the_canonical_jcs_bundle_is_ready_and_routed",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/bundle_ready_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_the_canonical_jcs_bundle_is_ready_and_routed",
+          "responseKey": "bundle_ready_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_the_canonical_jcs_bundle_is_ready_and_routed",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov06_quorum-consensus-monitor.input-analyst.assessment",
+          "region": {
+            "offset": 19536,
+            "length": 9
+          },
+          "index": 3
+        }
+      },
+      {
+        "semantic": "bundle_failed_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_the_agent_failed",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/bundle_failed_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_the_agent_failed",
+          "responseKey": "bundle_failed_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_the_agent_failed",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov06_quorum-consensus-monitor.input-analyst.assessment",
+          "region": {
+            "offset": 19536,
+            "length": 9
+          },
+          "index": 4
+        }
+      },
+      {
+        "semantic": "signed_risk_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_risk_signature_arrived",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/signed_risk_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_risk_signature_arrived",
+          "responseKey": "signed_risk_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_risk_signature_arrived",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov06_quorum-consensus-monitor.input-analyst.assessment",
+          "region": {
+            "offset": 19536,
+            "length": 9
+          },
+          "index": 5
+        }
+      },
+      {
+        "semantic": "signed_engineering_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_an_engineering_signature_arrived",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/signed_engineering_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_an_engineering_signature_arrived",
+          "responseKey": "signed_engineering_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_an_engineering_signature_arrived",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov06_quorum-consensus-monitor.input-analyst.assessment",
+          "region": {
+            "offset": 19536,
+            "length": 9
+          },
+          "index": 6
+        }
+      },
+      {
+        "semantic": "signed_legal_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_legal_signature_arrived",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/signed_legal_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_legal_signature_arrived",
+          "responseKey": "signed_legal_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_legal_signature_arrived",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov06_quorum-consensus-monitor.input-analyst.assessment",
+          "region": {
+            "offset": 19536,
+            "length": 9
+          },
+          "index": 7
+        }
+      },
+      {
+        "semantic": "signer_is_preparer_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_signer_is_the_preparer",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/signer_is_preparer_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_signer_is_the_preparer",
+          "responseKey": "signer_is_preparer_binary_aigov_quorum_bundle_assembler_completion_via_aigov_gov06_quorum_bundle_assembler_completion_a_signer_is_the_preparer",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov06_quorum-consensus-monitor.input-analyst.assessment",
+          "region": {
+            "offset": 19536,
+            "length": 9
+          },
+          "index": 8
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "axisBasis": "inputSemantics",
+    "warnings": [
+      "input axes derived from inputSemantics; openClawProjection.semantics does not name these positions, so the agent's axis names are unverified"
+    ],
+    "inputLength": 9,
+    "sequenceCount": 9
+  }
+}

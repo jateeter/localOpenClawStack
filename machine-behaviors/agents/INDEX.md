@@ -1,10 +1,11 @@
 # OC-Agent corpus — index
 
-One input-analyst agent per machine (1558 total), under `agents/<domain>/`.
+One input-analyst agent per machine (1576 total), under `agents/<domain>/`.
 
 | domain | agents |
 |---|---|
 | agriculture | 71 |
+| ai-governance-regime | 18 |
 | ai-services | 9 |
 | built-space | 165 |
 | community-services | 113 |
@@ -19,10 +20,10 @@ One input-analyst agent per machine (1558 total), under `agents/<domain>/`.
 | threat-dynamics | 11 |
 | transportation | 165 |
 
-**total: 1558**
+**total: 1576**
 
-axis grounding: inputSemantics=375, openClawProjection=1183
+axis grounding: inputSemantics=393, openClawProjection=1183
 
-Conforms to: RealityEngine_Machines corpus-exit-v2.0 (docs/CORPUS_EXIT_CRITERIA.md §3.7). Corpus: 1563 machines, `sha256:0dccb56b941964f3a1a6898d1d4ad3876f80d1be4e92a3b2d4a961c1390e03bf`.
+Conforms to: RealityEngine_Machines corpus-exit-v2.0 (docs/CORPUS_EXIT_CRITERIA.md §3.7). Corpus: 1581 machines, `sha256:b298fcd1f37c9ff25b16fa56a58d71f511b4fc4abff3c0b8cfec5a142fc06cb6`.
 
 Regenerate: `python3 materialize_agents.py --fresh`.

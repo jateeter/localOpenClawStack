@@ -1,0 +1,792 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "oc-agent-template",
+  "role": "input-analyst",
+  "agentId": "gov05-aibom-provenance-pin",
+  "displayName": "GOV05_aibom-provenance-pin",
+  "machine": {
+    "id": "GOV05_aibom-provenance-pin",
+    "name": "GOV05_aibom-provenance-pin",
+    "code": "gov05_aibom-provenance-pin",
+    "machineClass": "agent-dispatcher",
+    "domain": "ai-governance-regime",
+    "inputRegion": {
+      "offset": 19520,
+      "length": 12
+    },
+    "outputRegion": {
+      "offset": 19768,
+      "length": 10
+    }
+  },
+  "openclaw": {
+    "id": "openclaw-xacp",
+    "kind": "acp",
+    "platform": "OpenClaw",
+    "surface": "xACP",
+    "command": "openclaw acp",
+    "gatewayUrl": "ws://127.0.0.1:18789",
+    "sessionKey": "agent:main:main",
+    "targetAgent": "gov05-aibom-provenance-pin",
+    "dispatchMode": "accepted-no-wait",
+    "completionMode": "pe-source-mapping",
+    "completionSourceMappingId": "acp-gov05-aibom-provenance-pin-input-assessment"
+  },
+  "reasoning": {
+    "objective": "Produce the normalized input vector for \"GOV05_aibom-provenance-pin\" from current observations so RE can evaluate its CES sequences.",
+    "systemPrompt": "You are the OpenClaw input-analyst agent for the RealityEngine machine \"GOV05_aibom-provenance-pin\".\n\nOBJECTIVE\nReason over the currently available observations and produce a normalized assessment of the machine's input axes. AIBOM provenance pin on a domain admission or an epoch swap: the AIBOM assembler collects every digest, and the verdict follows its completion and the verifier: permit only when nothing is unpinned and the verifier agrees.\n\nINPUT AXES (return one value in [0.0, 1.0] for each; anchors define the scale):\n- req_domain_admit_binary_fact_scripts_approve_domain_sh_prepare_admission_request_partial_a_domain_admission_is_requested (index 0):\n- req_epoch_swap_binary_fact_scripts_approve_domain_sh_deploy_domains_deployments_epoch_request_partial_a_rule_epoch_swap_is_requested (index 1):\n- reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow (index 2):\n- reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16 (index 3):\n- reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal (index 4):\n- reserved_lane_rework_lifecycle_frame_lane_5_rework_requested (index 5):\n- reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running (index 6):\n- reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired (index 7):\n- aibom_assembled_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_aibom_is_assembled (index 8):\n- aibom_failed_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_agent_s_step_failed (index 9):\n- unpinned_items_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_assembler_found_items_it_could_not_pin (index 10):\n- gate_aibom_pinned_binary_fact_aibom_verifier_over_the_frame_s_aibom_document_new_every_model_quantization_tap_and_dictionary_digest_is_pinned (index 11):\n\nWHAT YOUR INPUTS TRIGGER (RE evaluates the CES deterministically; you assert your expectation, RE decides):\n- M-GOV-05 S0_Idle \u2192 S1_AgentRunning (AMBER)\n- M-GOV-05 S1_AgentRunning \u2192 S_err_StepFailed (RED)\n- M-GOV-05 S1_AgentRunning \u2192 S2_Pinned (GREEN)\n- M-GOV-05 S1_AgentRunning \u2192 S_fail_UnpinnedModel (RED)\n- M-GOV-05 S1_AgentRunning \u2192 S_fail_UnpinnedModel (RED)\n- M-GOV-05 any \u2192 Idle (GREEN)",
+    "outputContract": "Return one structured line per input axis as `<axis_key>: <0.0-1.0>`, then `asserted_sequence: <sequenceId>`, `confidence: <low|moderate|high|0-1>`, and `rationale: <one sentence>`. RE re-evaluates the CES from the written input vector and is authoritative for which sequence fires.",
+    "inputAxes": [
+      {
+        "index": 0,
+        "key": "req_domain_admit_binary_fact_scripts_approve_domain_sh_prepare_admission_request_partial_a_domain_admission_is_requested",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 1,
+        "key": "req_epoch_swap_binary_fact_scripts_approve_domain_sh_deploy_domains_deployments_epoch_request_partial_a_rule_epoch_swap_is_requested",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 2,
+        "key": "reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 3,
+        "key": "reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 4,
+        "key": "reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 5,
+        "key": "reserved_lane_rework_lifecycle_frame_lane_5_rework_requested",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 6,
+        "key": "reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 7,
+        "key": "reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 8,
+        "key": "aibom_assembled_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_aibom_is_assembled",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 9,
+        "key": "aibom_failed_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_agent_s_step_failed",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 10,
+        "key": "unpinned_items_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_assembler_found_items_it_could_not_pin",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 11,
+        "key": "gate_aibom_pinned_binary_fact_aibom_verifier_over_the_frame_s_aibom_document_new_every_model_quantization_tap_and_dictionary_digest_is_pinned",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      }
+    ],
+    "sequenceCatalog": [
+      {
+        "sequenceId": "ces_gov05_agent_requested",
+        "label": "M-GOV-05 S0_Idle \u2192 S1_AgentRunning",
+        "rag": "AMBER",
+        "outputIndex": 8,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov05_agent_failed",
+        "label": "M-GOV-05 S1_AgentRunning \u2192 S_err_StepFailed",
+        "rag": "RED",
+        "outputIndex": 4,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov05_pinned",
+        "label": "M-GOV-05 S1_AgentRunning \u2192 S2_Pinned",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov05_unpinned",
+        "label": "M-GOV-05 S1_AgentRunning \u2192 S_fail_UnpinnedModel",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov05_verifier_disagrees",
+        "label": "M-GOV-05 S1_AgentRunning \u2192 S_fail_UnpinnedModel",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov05_idle",
+        "label": "M-GOV-05 any \u2192 Idle",
+        "rag": "GREEN",
+        "outputIndex": 0,
+        "action": ""
+      }
+    ]
+  },
+  "agentBinding": {
+    "agent": "gov05-aibom-provenance-pin",
+    "mode": "advise",
+    "trigger": "gov05_aibom-provenance-pin-input-assessment",
+    "allowedActions": [
+      "Assess current \"GOV05_aibom-provenance-pin\" state from available observations and write the normalized input vector to the PE input region [19520:19532] for RE to evaluate."
+    ],
+    "writeBack": {
+      "type": "pe-sensor",
+      "provider": "acp",
+      "sensorId": "acp.openclaw.gov05_aibom-provenance-pin.input-analyst.assessment",
+      "name": "OpenClaw gov05_aibom-provenance-pin input-analyst assessment",
+      "region": {
+        "offset": 19520,
+        "length": 12
+      },
+      "semantics": [
+        "req_domain_admit_binary_fact_scripts_approve_domain_sh_prepare_admission_request_partial_a_domain_admission_is_requested",
+        "req_epoch_swap_binary_fact_scripts_approve_domain_sh_deploy_domains_deployments_epoch_request_partial_a_rule_epoch_swap_is_requested",
+        "reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow",
+        "reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16",
+        "reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal",
+        "reserved_lane_rework_lifecycle_frame_lane_5_rework_requested",
+        "reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running",
+        "reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired",
+        "aibom_assembled_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_aibom_is_assembled",
+        "aibom_failed_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_agent_s_step_failed",
+        "unpinned_items_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_assembler_found_items_it_could_not_pin",
+        "gate_aibom_pinned_binary_fact_aibom_verifier_over_the_frame_s_aibom_document_new_every_model_quantization_tap_and_dictionary_digest_is_pinned"
+      ],
+      "ttlMs": 300000,
+      "normalization": "already-normalized-0-1",
+      "ingest": {
+        "endpoint": "/api/integrations/completions",
+        "method": "POST",
+        "triggerPush": false,
+        "compactPush": true
+      },
+      "sourceMapping": {
+        "id": "acp-gov05_aibom-provenance-pin-input-assessment",
+        "sensorId": "acp.openclaw.gov05_aibom-provenance-pin.input-analyst.assessment",
+        "name": "OpenClaw gov05_aibom-provenance-pin input-analyst assessment",
+        "region": {
+          "offset": 19520,
+          "length": 12
+        },
+        "ttlMs": 300000
+      }
+    },
+    "autonomyPolicy": {
+      "mode": "advise",
+      "stage": 1,
+      "writeBackType": "pe-sensor",
+      "canWriteBack": true,
+      "canStageActions": false,
+      "canExecuteActions": false,
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "blockedWhenRag": []
+    },
+    "riskControls": {
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "maxAutonomy": "advise",
+      "blockedWhenRag": []
+    }
+  },
+  "responseMapping": {
+    "schemaVersion": "1.0.0",
+    "responseContract": "structured-keys-or-text",
+    "mode": "advise",
+    "fields": [
+      {
+        "semantic": "req_domain_admit_binary_fact_scripts_approve_domain_sh_prepare_admission_request_partial_a_domain_admission_is_requested",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/req_domain_admit_binary_fact_scripts_approve_domain_sh_prepare_admission_request_partial_a_domain_admission_is_requested",
+          "responseKey": "req_domain_admit_binary_fact_scripts_approve_domain_sh_prepare_admission_request_partial_a_domain_admission_is_requested",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov05_aibom-provenance-pin.input-analyst.assessment",
+          "region": {
+            "offset": 19520,
+            "length": 12
+          },
+          "index": 0
+        }
+      },
+      {
+        "semantic": "req_epoch_swap_binary_fact_scripts_approve_domain_sh_deploy_domains_deployments_epoch_request_partial_a_rule_epoch_swap_is_requested",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/req_epoch_swap_binary_fact_scripts_approve_domain_sh_deploy_domains_deployments_epoch_request_partial_a_rule_epoch_swap_is_requested",
+          "responseKey": "req_epoch_swap_binary_fact_scripts_approve_domain_sh_deploy_domains_deployments_epoch_request_partial_a_rule_epoch_swap_is_requested",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov05_aibom-provenance-pin.input-analyst.assessment",
+          "region": {
+            "offset": 19520,
+            "length": 12
+          },
+          "index": 1
+        }
+      },
+      {
+        "semantic": "reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow",
+          "responseKey": "reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov05_aibom-provenance-pin.input-analyst.assessment",
+          "region": {
+            "offset": 19520,
+            "length": 12
+          },
+          "index": 2
+        }
+      },
+      {
+        "semantic": "reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16",
+          "responseKey": "reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov05_aibom-provenance-pin.input-analyst.assessment",
+          "region": {
+            "offset": 19520,
+            "length": 12
+          },
+          "index": 3
+        }
+      },
+      {
+        "semantic": "reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal",
+          "responseKey": "reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov05_aibom-provenance-pin.input-analyst.assessment",
+          "region": {
+            "offset": 19520,
+            "length": 12
+          },
+          "index": 4
+        }
+      },
+      {
+        "semantic": "reserved_lane_rework_lifecycle_frame_lane_5_rework_requested",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_rework_lifecycle_frame_lane_5_rework_requested",
+          "responseKey": "reserved_lane_rework_lifecycle_frame_lane_5_rework_requested",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov05_aibom-provenance-pin.input-analyst.assessment",
+          "region": {
+            "offset": 19520,
+            "length": 12
+          },
+          "index": 5
+        }
+      },
+      {
+        "semantic": "reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running",
+          "responseKey": "reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov05_aibom-provenance-pin.input-analyst.assessment",
+          "region": {
+            "offset": 19520,
+            "length": 12
+          },
+          "index": 6
+        }
+      },
+      {
+        "semantic": "reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired",
+          "responseKey": "reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov05_aibom-provenance-pin.input-analyst.assessment",
+          "region": {
+            "offset": 19520,
+            "length": 12
+          },
+          "index": 7
+        }
+      },
+      {
+        "semantic": "aibom_assembled_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_aibom_is_assembled",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/aibom_assembled_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_aibom_is_assembled",
+          "responseKey": "aibom_assembled_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_aibom_is_assembled",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov05_aibom-provenance-pin.input-analyst.assessment",
+          "region": {
+            "offset": 19520,
+            "length": 12
+          },
+          "index": 8
+        }
+      },
+      {
+        "semantic": "aibom_failed_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_agent_s_step_failed",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/aibom_failed_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_agent_s_step_failed",
+          "responseKey": "aibom_failed_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_agent_s_step_failed",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov05_aibom-provenance-pin.input-analyst.assessment",
+          "region": {
+            "offset": 19520,
+            "length": 12
+          },
+          "index": 9
+        }
+      },
+      {
+        "semantic": "unpinned_items_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_assembler_found_items_it_could_not_pin",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/unpinned_items_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_assembler_found_items_it_could_not_pin",
+          "responseKey": "unpinned_items_binary_aigov_aibom_assembler_completion_via_aigov_gov05_aibom_assembler_completion_the_assembler_found_items_it_could_not_pin",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov05_aibom-provenance-pin.input-analyst.assessment",
+          "region": {
+            "offset": 19520,
+            "length": 12
+          },
+          "index": 10
+        }
+      },
+      {
+        "semantic": "gate_aibom_pinned_binary_fact_aibom_verifier_over_the_frame_s_aibom_document_new_every_model_quantization_tap_and_dictionary_digest_is_pinned",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gate_aibom_pinned_binary_fact_aibom_verifier_over_the_frame_s_aibom_document_new_every_model_quantization_tap_and_dictionary_digest_is_pinned",
+          "responseKey": "gate_aibom_pinned_binary_fact_aibom_verifier_over_the_frame_s_aibom_document_new_every_model_quantization_tap_and_dictionary_digest_is_pinned",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov05_aibom-provenance-pin.input-analyst.assessment",
+          "region": {
+            "offset": 19520,
+            "length": 12
+          },
+          "index": 11
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "axisBasis": "inputSemantics",
+    "warnings": [
+      "input axes derived from inputSemantics; openClawProjection.semantics does not name these positions, so the agent's axis names are unverified"
+    ],
+    "inputLength": 12,
+    "sequenceCount": 6
+  }
+}

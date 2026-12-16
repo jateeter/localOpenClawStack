@@ -1,0 +1,1561 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "oc-agent-template",
+  "role": "input-analyst",
+  "agentId": "gov00-governance-verdict-aggregator",
+  "displayName": "GOV00_governance-verdict-aggregator",
+  "machine": {
+    "id": "GOV00_governance-verdict-aggregator",
+    "name": "GOV00_governance-verdict-aggregator",
+    "code": "gov00_governance-verdict-aggregator",
+    "machineClass": "bridge",
+    "domain": "ai-governance-regime",
+    "inputRegion": {
+      "offset": 19898,
+      "length": 24
+    },
+    "outputRegion": {
+      "offset": 19922,
+      "length": 4
+    }
+  },
+  "openclaw": {
+    "id": "openclaw-xacp",
+    "kind": "acp",
+    "platform": "OpenClaw",
+    "surface": "xACP",
+    "command": "openclaw acp",
+    "gatewayUrl": "ws://127.0.0.1:18789",
+    "sessionKey": "agent:main:main",
+    "targetAgent": "gov00-governance-verdict-aggregator",
+    "dispatchMode": "accepted-no-wait",
+    "completionMode": "pe-source-mapping",
+    "completionSourceMappingId": "acp-gov00-governance-verdict-aggregator-input-assessment"
+  },
+  "reasoning": {
+    "objective": "Produce the normalized input vector for \"GOV00_governance-verdict-aggregator\" from current observations so RE can evaluate its CES sequences.",
+    "systemPrompt": "You are the OpenClaw input-analyst agent for the RealityEngine machine \"GOV00_governance-verdict-aggregator\".\n\nOBJECTIVE\nReason over the currently available observations and produce a normalized assessment of the machine's input axes. Folds the governance fixtures' verdicts onto the domain's four verdict elements: halt, revoke and incident by max; permit only while some fixture permits and none halts or revokes. Templates do not publish here: a clone leaves only by continuation or termination (GOV-R17).\n\nINPUT AXES (return one value in [0.0, 1.0] for each; anchors define the scale):\n- gov06_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output (index 0):\n- gov06_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output (index 1):\n- gov06_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output (index 2):\n- gov06_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output (index 3):\n- gov07_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output (index 4):\n- gov07_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output (index 5):\n- gov07_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output (index 6):\n- gov07_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output (index 7):\n- gov08_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output (index 8):\n- gov08_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output (index 9):\n- gov08_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output (index 10):\n- gov08_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output (index 11):\n- gov09_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output (index 12):\n- gov09_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output (index 13):\n- gov09_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output (index 14):\n- gov09_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output (index 15):\n- gov14_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output (index 16):\n- gov14_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output (index 17):\n- gov14_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output (index 18):\n- gov14_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output (index 19):\n- gov16_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output (index 20):\n- gov16_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output (index 21):\n- gov16_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output (index 22):\n- gov16_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output (index 23):\n\nWHAT YOUR INPUTS TRIGGER (RE evaluates the CES deterministically; you assert your expectation, RE decides):\n- ces_gov00_halt_gov06 (RED)\n- ces_gov00_revoke_gov06 (RED)\n- ces_gov00_incident_gov06 (RED)\n- ces_gov00_permit_gov06 (GREEN)\n- ces_gov00_halt_gov07 (RED)\n- ces_gov00_revoke_gov07 (RED)\n- ces_gov00_incident_gov07 (RED)\n- ces_gov00_permit_gov07 (GREEN)\n- ces_gov00_halt_gov08 (RED)\n- ces_gov00_revoke_gov08 (RED)\n- ces_gov00_incident_gov08 (RED)\n- ces_gov00_permit_gov08 (GREEN)\n- ces_gov00_halt_gov09 (RED)\n- ces_gov00_revoke_gov09 (RED)\n- ces_gov00_incident_gov09 (RED)\n- ces_gov00_permit_gov09 (GREEN)\n- ces_gov00_halt_gov14 (RED)\n- ces_gov00_revoke_gov14 (RED)\n- ces_gov00_incident_gov14 (RED)\n- ces_gov00_permit_gov14 (GREEN)\n- ces_gov00_halt_gov16 (RED)\n- ces_gov00_revoke_gov16 (RED)\n- ces_gov00_incident_gov16 (RED)\n- ces_gov00_permit_gov16 (GREEN)\n- nothing folds (GREEN)",
+    "outputContract": "Return one structured line per input axis as `<axis_key>: <0.0-1.0>`, then `asserted_sequence: <sequenceId>`, `confidence: <low|moderate|high|0-1>`, and `rationale: <one sentence>`. RE re-evaluates the CES from the written input vector and is authoritative for which sequence fires.",
+    "inputAxes": [
+      {
+        "index": 0,
+        "key": "gov06_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 1,
+        "key": "gov06_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 2,
+        "key": "gov06_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 3,
+        "key": "gov06_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 4,
+        "key": "gov07_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 5,
+        "key": "gov07_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 6,
+        "key": "gov07_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 7,
+        "key": "gov07_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 8,
+        "key": "gov08_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 9,
+        "key": "gov08_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 10,
+        "key": "gov08_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 11,
+        "key": "gov08_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 12,
+        "key": "gov09_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 13,
+        "key": "gov09_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 14,
+        "key": "gov09_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 15,
+        "key": "gov09_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 16,
+        "key": "gov14_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 17,
+        "key": "gov14_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 18,
+        "key": "gov14_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 19,
+        "key": "gov14_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 20,
+        "key": "gov16_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 21,
+        "key": "gov16_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 22,
+        "key": "gov16_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 23,
+        "key": "gov16_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      }
+    ],
+    "sequenceCatalog": [
+      {
+        "sequenceId": "ces_gov00_halt_gov06",
+        "label": "ces_gov00_halt_gov06",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_revoke_gov06",
+        "label": "ces_gov00_revoke_gov06",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_incident_gov06",
+        "label": "ces_gov00_incident_gov06",
+        "rag": "RED",
+        "outputIndex": 3,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_permit_gov06",
+        "label": "ces_gov00_permit_gov06",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_halt_gov07",
+        "label": "ces_gov00_halt_gov07",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_revoke_gov07",
+        "label": "ces_gov00_revoke_gov07",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_incident_gov07",
+        "label": "ces_gov00_incident_gov07",
+        "rag": "RED",
+        "outputIndex": 3,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_permit_gov07",
+        "label": "ces_gov00_permit_gov07",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_halt_gov08",
+        "label": "ces_gov00_halt_gov08",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_revoke_gov08",
+        "label": "ces_gov00_revoke_gov08",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_incident_gov08",
+        "label": "ces_gov00_incident_gov08",
+        "rag": "RED",
+        "outputIndex": 3,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_permit_gov08",
+        "label": "ces_gov00_permit_gov08",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_halt_gov09",
+        "label": "ces_gov00_halt_gov09",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_revoke_gov09",
+        "label": "ces_gov00_revoke_gov09",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_incident_gov09",
+        "label": "ces_gov00_incident_gov09",
+        "rag": "RED",
+        "outputIndex": 3,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_permit_gov09",
+        "label": "ces_gov00_permit_gov09",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_halt_gov14",
+        "label": "ces_gov00_halt_gov14",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_revoke_gov14",
+        "label": "ces_gov00_revoke_gov14",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_incident_gov14",
+        "label": "ces_gov00_incident_gov14",
+        "rag": "RED",
+        "outputIndex": 3,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_permit_gov14",
+        "label": "ces_gov00_permit_gov14",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_halt_gov16",
+        "label": "ces_gov00_halt_gov16",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_revoke_gov16",
+        "label": "ces_gov00_revoke_gov16",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_incident_gov16",
+        "label": "ces_gov00_incident_gov16",
+        "rag": "RED",
+        "outputIndex": 3,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_permit_gov16",
+        "label": "ces_gov00_permit_gov16",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov00_idle",
+        "label": "nothing folds",
+        "rag": "GREEN",
+        "outputIndex": 0,
+        "action": ""
+      }
+    ]
+  },
+  "agentBinding": {
+    "agent": "gov00-governance-verdict-aggregator",
+    "mode": "advise",
+    "trigger": "gov00_governance-verdict-aggregator-input-assessment",
+    "allowedActions": [
+      "Assess current \"GOV00_governance-verdict-aggregator\" state from available observations and write the normalized input vector to the PE input region [19898:19922] for RE to evaluate."
+    ],
+    "writeBack": {
+      "type": "pe-sensor",
+      "provider": "acp",
+      "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+      "name": "OpenClaw gov00_governance-verdict-aggregator input-analyst assessment",
+      "region": {
+        "offset": 19898,
+        "length": 24
+      },
+      "semantics": [
+        "gov06_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov06_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov06_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov06_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov07_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov07_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov07_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov07_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov08_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov08_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov08_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov08_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov09_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov09_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov09_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov09_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov14_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov14_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov14_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov14_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov16_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov16_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov16_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "gov16_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output"
+      ],
+      "ttlMs": 300000,
+      "normalization": "already-normalized-0-1",
+      "ingest": {
+        "endpoint": "/api/integrations/completions",
+        "method": "POST",
+        "triggerPush": false,
+        "compactPush": true
+      },
+      "sourceMapping": {
+        "id": "acp-gov00_governance-verdict-aggregator-input-assessment",
+        "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+        "name": "OpenClaw gov00_governance-verdict-aggregator input-analyst assessment",
+        "region": {
+          "offset": 19898,
+          "length": 24
+        },
+        "ttlMs": 300000
+      }
+    },
+    "autonomyPolicy": {
+      "mode": "advise",
+      "stage": 1,
+      "writeBackType": "pe-sensor",
+      "canWriteBack": true,
+      "canStageActions": false,
+      "canExecuteActions": false,
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "blockedWhenRag": []
+    },
+    "riskControls": {
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "maxAutonomy": "advise",
+      "blockedWhenRag": []
+    }
+  },
+  "responseMapping": {
+    "schemaVersion": "1.0.0",
+    "responseContract": "structured-keys-or-text",
+    "mode": "advise",
+    "fields": [
+      {
+        "semantic": "gov06_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov06_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov06_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 0
+        }
+      },
+      {
+        "semantic": "gov06_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov06_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov06_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 1
+        }
+      },
+      {
+        "semantic": "gov06_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov06_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov06_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 2
+        }
+      },
+      {
+        "semantic": "gov06_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov06_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov06_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 3
+        }
+      },
+      {
+        "semantic": "gov07_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov07_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov07_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 4
+        }
+      },
+      {
+        "semantic": "gov07_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov07_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov07_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 5
+        }
+      },
+      {
+        "semantic": "gov07_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov07_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov07_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 6
+        }
+      },
+      {
+        "semantic": "gov07_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov07_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov07_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 7
+        }
+      },
+      {
+        "semantic": "gov08_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov08_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov08_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 8
+        }
+      },
+      {
+        "semantic": "gov08_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov08_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov08_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 9
+        }
+      },
+      {
+        "semantic": "gov08_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov08_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov08_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 10
+        }
+      },
+      {
+        "semantic": "gov08_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov08_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov08_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 11
+        }
+      },
+      {
+        "semantic": "gov09_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov09_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov09_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 12
+        }
+      },
+      {
+        "semantic": "gov09_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov09_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov09_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 13
+        }
+      },
+      {
+        "semantic": "gov09_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov09_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov09_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 14
+        }
+      },
+      {
+        "semantic": "gov09_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov09_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov09_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 15
+        }
+      },
+      {
+        "semantic": "gov14_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov14_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov14_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 16
+        }
+      },
+      {
+        "semantic": "gov14_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov14_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov14_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 17
+        }
+      },
+      {
+        "semantic": "gov14_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov14_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov14_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 18
+        }
+      },
+      {
+        "semantic": "gov14_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov14_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov14_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 19
+        }
+      },
+      {
+        "semantic": "gov16_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov16_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov16_halt_promotion_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 20
+        }
+      },
+      {
+        "semantic": "gov16_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov16_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov16_revoke_epoch_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 21
+        }
+      },
+      {
+        "semantic": "gov16_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov16_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov16_permit_deploy_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 22
+        }
+      },
+      {
+        "semantic": "gov16_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gov16_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "responseKey": "gov16_trigger_incident_composed_by_the_pe_from_the_fixture_s_verdict_output",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov00_governance-verdict-aggregator.input-analyst.assessment",
+          "region": {
+            "offset": 19898,
+            "length": 24
+          },
+          "index": 23
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "axisBasis": "inputSemantics",
+    "warnings": [
+      "input axes derived from inputSemantics; openClawProjection.semantics does not name these positions, so the agent's axis names are unverified"
+    ],
+    "inputLength": 24,
+    "sequenceCount": 25
+  }
+}

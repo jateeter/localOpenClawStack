@@ -1,0 +1,248 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "oc-agent-template",
+  "role": "input-analyst",
+  "agentId": "gov08-latency-gate-sentinel",
+  "displayName": "GOV08_latency-gate-sentinel",
+  "machine": {
+    "id": "GOV08_latency-gate-sentinel",
+    "name": "GOV08_latency-gate-sentinel",
+    "code": "gov08_latency-gate-sentinel",
+    "machineClass": "signal-monitor",
+    "domain": "ai-governance-regime",
+    "inputRegion": {
+      "offset": 19568,
+      "length": 2
+    },
+    "outputRegion": {
+      "offset": 19798,
+      "length": 10
+    }
+  },
+  "openclaw": {
+    "id": "openclaw-xacp",
+    "kind": "acp",
+    "platform": "OpenClaw",
+    "surface": "xACP",
+    "command": "openclaw acp",
+    "gatewayUrl": "ws://127.0.0.1:18789",
+    "sessionKey": "agent:main:main",
+    "targetAgent": "gov08-latency-gate-sentinel",
+    "dispatchMode": "accepted-no-wait",
+    "completionMode": "pe-source-mapping",
+    "completionSourceMappingId": "acp-gov08-latency-gate-sentinel-input-assessment"
+  },
+  "reasoning": {
+    "objective": "Produce the normalized input vector for \"GOV08_latency-gate-sentinel\" from current observations so RE can evaluate its CES sequences.",
+    "systemPrompt": "You are the OpenClaw input-analyst agent for the RealityEngine machine \"GOV08_latency-gate-sentinel\".\n\nOBJECTIVE\nReason over the currently available observations and produce a normalized assessment of the machine's input axes. Latency gate sentinel: halts on a sustained TO-1 gate failure or p99 drift above 0.10, and permits again after a sustained return within the gate.\n\nINPUT AXES (return one value in [0.0, 1.0] for each; anchors define the scale):\n- gate_kperf_to1_binary_sensor_per_step_latency_gate_corpus_parity_loop_timings_today_partial_to_1_p99_latency_within_its_gate (index 0):\n- mon_latency_drift_continuous_0_1_sensor_per_step_latency_drift_partial_relative_p99_drift_above_the_gated_baseline (index 1):\n\nWHAT YOUR INPUTS TRIGGER (RE evaluates the CES deterministically; you assert your expectation, RE decides):\n- M-GOV-08 S0_WithinSLA \u2192 S1_LatencyDrift (RED)\n- M-GOV-08 S0_WithinSLA \u2192 S1_LatencyDrift (RED)\n- M-GOV-08 S1_LatencyDrift \u2192 S0_WithinSLA (GREEN)\n- M-GOV-08 any \u2192 Idle (GREEN)",
+    "outputContract": "Return one structured line per input axis as `<axis_key>: <0.0-1.0>`, then `asserted_sequence: <sequenceId>`, `confidence: <low|moderate|high|0-1>`, and `rationale: <one sentence>`. RE re-evaluates the CES from the written input vector and is authoritative for which sequence fires.",
+    "inputAxes": [
+      {
+        "index": 0,
+        "key": "gate_kperf_to1_binary_sensor_per_step_latency_gate_corpus_parity_loop_timings_today_partial_to_1_p99_latency_within_its_gate",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 1,
+        "key": "mon_latency_drift_continuous_0_1_sensor_per_step_latency_drift_partial_relative_p99_drift_above_the_gated_baseline",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      }
+    ],
+    "sequenceCatalog": [
+      {
+        "sequenceId": "ces_gov08_drift_gate_failed",
+        "label": "M-GOV-08 S0_WithinSLA \u2192 S1_LatencyDrift",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov08_drift_latency",
+        "label": "M-GOV-08 S0_WithinSLA \u2192 S1_LatencyDrift",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov08_within_sla",
+        "label": "M-GOV-08 S1_LatencyDrift \u2192 S0_WithinSLA",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov08_idle",
+        "label": "M-GOV-08 any \u2192 Idle",
+        "rag": "GREEN",
+        "outputIndex": 0,
+        "action": ""
+      }
+    ]
+  },
+  "agentBinding": {
+    "agent": "gov08-latency-gate-sentinel",
+    "mode": "advise",
+    "trigger": "gov08_latency-gate-sentinel-input-assessment",
+    "allowedActions": [
+      "Assess current \"GOV08_latency-gate-sentinel\" state from available observations and write the normalized input vector to the PE input region [19568:19570] for RE to evaluate."
+    ],
+    "writeBack": {
+      "type": "pe-sensor",
+      "provider": "acp",
+      "sensorId": "acp.openclaw.gov08_latency-gate-sentinel.input-analyst.assessment",
+      "name": "OpenClaw gov08_latency-gate-sentinel input-analyst assessment",
+      "region": {
+        "offset": 19568,
+        "length": 2
+      },
+      "semantics": [
+        "gate_kperf_to1_binary_sensor_per_step_latency_gate_corpus_parity_loop_timings_today_partial_to_1_p99_latency_within_its_gate",
+        "mon_latency_drift_continuous_0_1_sensor_per_step_latency_drift_partial_relative_p99_drift_above_the_gated_baseline"
+      ],
+      "ttlMs": 300000,
+      "normalization": "already-normalized-0-1",
+      "ingest": {
+        "endpoint": "/api/integrations/completions",
+        "method": "POST",
+        "triggerPush": false,
+        "compactPush": true
+      },
+      "sourceMapping": {
+        "id": "acp-gov08_latency-gate-sentinel-input-assessment",
+        "sensorId": "acp.openclaw.gov08_latency-gate-sentinel.input-analyst.assessment",
+        "name": "OpenClaw gov08_latency-gate-sentinel input-analyst assessment",
+        "region": {
+          "offset": 19568,
+          "length": 2
+        },
+        "ttlMs": 300000
+      }
+    },
+    "autonomyPolicy": {
+      "mode": "advise",
+      "stage": 1,
+      "writeBackType": "pe-sensor",
+      "canWriteBack": true,
+      "canStageActions": false,
+      "canExecuteActions": false,
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "blockedWhenRag": []
+    },
+    "riskControls": {
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "maxAutonomy": "advise",
+      "blockedWhenRag": []
+    }
+  },
+  "responseMapping": {
+    "schemaVersion": "1.0.0",
+    "responseContract": "structured-keys-or-text",
+    "mode": "advise",
+    "fields": [
+      {
+        "semantic": "gate_kperf_to1_binary_sensor_per_step_latency_gate_corpus_parity_loop_timings_today_partial_to_1_p99_latency_within_its_gate",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/gate_kperf_to1_binary_sensor_per_step_latency_gate_corpus_parity_loop_timings_today_partial_to_1_p99_latency_within_its_gate",
+          "responseKey": "gate_kperf_to1_binary_sensor_per_step_latency_gate_corpus_parity_loop_timings_today_partial_to_1_p99_latency_within_its_gate",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov08_latency-gate-sentinel.input-analyst.assessment",
+          "region": {
+            "offset": 19568,
+            "length": 2
+          },
+          "index": 0
+        }
+      },
+      {
+        "semantic": "mon_latency_drift_continuous_0_1_sensor_per_step_latency_drift_partial_relative_p99_drift_above_the_gated_baseline",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/mon_latency_drift_continuous_0_1_sensor_per_step_latency_drift_partial_relative_p99_drift_above_the_gated_baseline",
+          "responseKey": "mon_latency_drift_continuous_0_1_sensor_per_step_latency_drift_partial_relative_p99_drift_above_the_gated_baseline",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov08_latency-gate-sentinel.input-analyst.assessment",
+          "region": {
+            "offset": 19568,
+            "length": 2
+          },
+          "index": 1
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "axisBasis": "inputSemantics",
+    "warnings": [
+      "input axes derived from inputSemantics; openClawProjection.semantics does not name these positions, so the agent's axis names are unverified"
+    ],
+    "inputLength": 2,
+    "sequenceCount": 4
+  }
+}

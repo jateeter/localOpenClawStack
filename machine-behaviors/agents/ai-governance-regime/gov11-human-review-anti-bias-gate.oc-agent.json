@@ -1,0 +1,693 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "oc-agent-template",
+  "role": "input-analyst",
+  "agentId": "gov11-human-review-anti-bias-gate",
+  "displayName": "GOV11_human-review-anti-bias-gate",
+  "machine": {
+    "id": "GOV11_human-review-anti-bias-gate",
+    "name": "GOV11_human-review-anti-bias-gate",
+    "code": "gov11_human-review-anti-bias-gate",
+    "machineClass": "agent-dispatcher",
+    "domain": "ai-governance-regime",
+    "inputRegion": {
+      "offset": 19616,
+      "length": 10
+    },
+    "outputRegion": {
+      "offset": 19828,
+      "length": 10
+    }
+  },
+  "openclaw": {
+    "id": "openclaw-xacp",
+    "kind": "acp",
+    "platform": "OpenClaw",
+    "surface": "xACP",
+    "command": "openclaw acp",
+    "gatewayUrl": "ws://127.0.0.1:18789",
+    "sessionKey": "agent:main:main",
+    "targetAgent": "gov11-human-review-anti-bias-gate",
+    "dispatchMode": "accepted-no-wait",
+    "completionMode": "pe-source-mapping",
+    "completionSourceMappingId": "acp-gov11-human-review-anti-bias-gate-input-assessment"
+  },
+  "reasoning": {
+    "objective": "Produce the normalized input vector for \"GOV11_human-review-anti-bias-gate\" from current observations so RE can evaluate its CES sequences.",
+    "systemPrompt": "You are the OpenClaw input-analyst agent for the RealityEngine machine \"GOV11_human-review-anti-bias-gate\".\n\nOBJECTIVE\nReason over the currently available observations and produce a normalized assessment of the machine's input axes. Human review gate: the diff renderer shows the canonical diff of the exact revision; an approval counts only after the reviewer has been shown it for the dwell, by a distinct human; approval without a diff, or in the same step as the diff, is blocked.\n\nINPUT AXES (return one value in [0.0, 1.0] for each; anchors define the scale):\n- lane_principal_distinct_binary_fact_lifecycle_extension_approver_preparer_and_not_an_agent_t15_new_the_acting_principal_is_distinct_from_the_preparer_and_human (index 0):\n- spare_binary_fact_none_exists_spare_cell_always_0 (index 1):\n- reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow (index 2):\n- reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16 (index 3):\n- reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal (index 4):\n- reserved_lane_rework_lifecycle_frame_lane_5_rework_requested (index 5):\n- reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running (index 6):\n- reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired (index 7):\n- diff_rendered_binary_aigov_diff_renderer_completion_via_aigov_gov11_diff_renderer_completion_the_canonical_diff_was_rendered_and_shown (index 8):\n- render_failed_binary_aigov_diff_renderer_completion_via_aigov_gov11_diff_renderer_completion_rendering_failed (index 9):\n\nWHAT YOUR INPUTS TRIGGER (RE evaluates the CES deterministically; you assert your expectation, RE decides):\n- M-GOV-11 S0_Init \u2192 S1_AgentRunning (AMBER)\n- M-GOV-11 S1_AgentRunning \u2192 S_err_StepFailed (RED)\n- M-GOV-11 S1_DiffShown \u2192 S2_DiffVerified (GREEN)\n- M-GOV-11 S0_AwaitingDiff \u2192 S_fail_BlindApprovalBlock (RED)\n- M-GOV-11 S0_AwaitingDiff \u2192 S_fail_BlindApprovalBlock (RED)\n- M-GOV-11 S0_AwaitingDiff \u2192 S_fail_BlindApprovalBlock (RED)\n- M-GOV-11 any \u2192 Idle (GREEN)",
+    "outputContract": "Return one structured line per input axis as `<axis_key>: <0.0-1.0>`, then `asserted_sequence: <sequenceId>`, `confidence: <low|moderate|high|0-1>`, and `rationale: <one sentence>`. RE re-evaluates the CES from the written input vector and is authoritative for which sequence fires.",
+    "inputAxes": [
+      {
+        "index": 0,
+        "key": "lane_principal_distinct_binary_fact_lifecycle_extension_approver_preparer_and_not_an_agent_t15_new_the_acting_principal_is_distinct_from_the_preparer_and_human",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 1,
+        "key": "spare_binary_fact_none_exists_spare_cell_always_0",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 2,
+        "key": "reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 3,
+        "key": "reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 4,
+        "key": "reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 5,
+        "key": "reserved_lane_rework_lifecycle_frame_lane_5_rework_requested",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 6,
+        "key": "reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 7,
+        "key": "reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 8,
+        "key": "diff_rendered_binary_aigov_diff_renderer_completion_via_aigov_gov11_diff_renderer_completion_the_canonical_diff_was_rendered_and_shown",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 9,
+        "key": "render_failed_binary_aigov_diff_renderer_completion_via_aigov_gov11_diff_renderer_completion_rendering_failed",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      }
+    ],
+    "sequenceCatalog": [
+      {
+        "sequenceId": "ces_gov11_agent_requested",
+        "label": "M-GOV-11 S0_Init \u2192 S1_AgentRunning",
+        "rag": "AMBER",
+        "outputIndex": 8,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov11_agent_failed",
+        "label": "M-GOV-11 S1_AgentRunning \u2192 S_err_StepFailed",
+        "rag": "RED",
+        "outputIndex": 4,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov11_diff_verified",
+        "label": "M-GOV-11 S1_DiffShown \u2192 S2_DiffVerified",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov11_blind_approval_block",
+        "label": "M-GOV-11 S0_AwaitingDiff \u2192 S_fail_BlindApprovalBlock",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov11_rushed_approval_block",
+        "label": "M-GOV-11 S0_AwaitingDiff \u2192 S_fail_BlindApprovalBlock",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov11_self_approval_block",
+        "label": "M-GOV-11 S0_AwaitingDiff \u2192 S_fail_BlindApprovalBlock",
+        "rag": "RED",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_gov11_idle",
+        "label": "M-GOV-11 any \u2192 Idle",
+        "rag": "GREEN",
+        "outputIndex": 0,
+        "action": ""
+      }
+    ]
+  },
+  "agentBinding": {
+    "agent": "gov11-human-review-anti-bias-gate",
+    "mode": "advise",
+    "trigger": "gov11_human-review-anti-bias-gate-input-assessment",
+    "allowedActions": [
+      "Assess current \"GOV11_human-review-anti-bias-gate\" state from available observations and write the normalized input vector to the PE input region [19616:19626] for RE to evaluate."
+    ],
+    "writeBack": {
+      "type": "pe-sensor",
+      "provider": "acp",
+      "sensorId": "acp.openclaw.gov11_human-review-anti-bias-gate.input-analyst.assessment",
+      "name": "OpenClaw gov11_human-review-anti-bias-gate input-analyst assessment",
+      "region": {
+        "offset": 19616,
+        "length": 10
+      },
+      "semantics": [
+        "lane_principal_distinct_binary_fact_lifecycle_extension_approver_preparer_and_not_an_agent_t15_new_the_acting_principal_is_distinct_from_the_preparer_and_human",
+        "spare_binary_fact_none_exists_spare_cell_always_0",
+        "reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow",
+        "reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16",
+        "reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal",
+        "reserved_lane_rework_lifecycle_frame_lane_5_rework_requested",
+        "reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running",
+        "reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired",
+        "diff_rendered_binary_aigov_diff_renderer_completion_via_aigov_gov11_diff_renderer_completion_the_canonical_diff_was_rendered_and_shown",
+        "render_failed_binary_aigov_diff_renderer_completion_via_aigov_gov11_diff_renderer_completion_rendering_failed"
+      ],
+      "ttlMs": 300000,
+      "normalization": "already-normalized-0-1",
+      "ingest": {
+        "endpoint": "/api/integrations/completions",
+        "method": "POST",
+        "triggerPush": false,
+        "compactPush": true
+      },
+      "sourceMapping": {
+        "id": "acp-gov11_human-review-anti-bias-gate-input-assessment",
+        "sensorId": "acp.openclaw.gov11_human-review-anti-bias-gate.input-analyst.assessment",
+        "name": "OpenClaw gov11_human-review-anti-bias-gate input-analyst assessment",
+        "region": {
+          "offset": 19616,
+          "length": 10
+        },
+        "ttlMs": 300000
+      }
+    },
+    "autonomyPolicy": {
+      "mode": "advise",
+      "stage": 1,
+      "writeBackType": "pe-sensor",
+      "canWriteBack": true,
+      "canStageActions": false,
+      "canExecuteActions": false,
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "blockedWhenRag": []
+    },
+    "riskControls": {
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "maxAutonomy": "advise",
+      "blockedWhenRag": []
+    }
+  },
+  "responseMapping": {
+    "schemaVersion": "1.0.0",
+    "responseContract": "structured-keys-or-text",
+    "mode": "advise",
+    "fields": [
+      {
+        "semantic": "lane_principal_distinct_binary_fact_lifecycle_extension_approver_preparer_and_not_an_agent_t15_new_the_acting_principal_is_distinct_from_the_preparer_and_human",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/lane_principal_distinct_binary_fact_lifecycle_extension_approver_preparer_and_not_an_agent_t15_new_the_acting_principal_is_distinct_from_the_preparer_and_human",
+          "responseKey": "lane_principal_distinct_binary_fact_lifecycle_extension_approver_preparer_and_not_an_agent_t15_new_the_acting_principal_is_distinct_from_the_preparer_and_human",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov11_human-review-anti-bias-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19616,
+            "length": 10
+          },
+          "index": 0
+        }
+      },
+      {
+        "semantic": "spare_binary_fact_none_exists_spare_cell_always_0",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/spare_binary_fact_none_exists_spare_cell_always_0",
+          "responseKey": "spare_binary_fact_none_exists_spare_cell_always_0",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov11_human-review-anti-bias-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19616,
+            "length": 10
+          },
+          "index": 1
+        }
+      },
+      {
+        "semantic": "reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow",
+          "responseKey": "reserved_lane_in_workflow_lifecycle_frame_lane_2_the_asset_is_in_its_workflow",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov11_human-review-anti-bias-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19616,
+            "length": 10
+          },
+          "index": 2
+        }
+      },
+      {
+        "semantic": "reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16",
+          "responseKey": "reserved_lane_re_pinned_lifecycle_frame_lane_3_a_frame_document_has_been_re_pinned_t16",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov11_human-review-anti-bias-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19616,
+            "length": 10
+          },
+          "index": 3
+        }
+      },
+      {
+        "semantic": "reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal",
+          "responseKey": "reserved_lane_approved_lifecycle_frame_lane_4_approved_by_a_distinct_human_principal",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov11_human-review-anti-bias-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19616,
+            "length": 10
+          },
+          "index": 4
+        }
+      },
+      {
+        "semantic": "reserved_lane_rework_lifecycle_frame_lane_5_rework_requested",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_rework_lifecycle_frame_lane_5_rework_requested",
+          "responseKey": "reserved_lane_rework_lifecycle_frame_lane_5_rework_requested",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov11_human-review-anti-bias-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19616,
+            "length": 10
+          },
+          "index": 5
+        }
+      },
+      {
+        "semantic": "reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running",
+          "responseKey": "reserved_lane_step_running_lifecycle_frame_lane_6_a_step_is_running",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov11_human-review-anti-bias-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19616,
+            "length": 10
+          },
+          "index": 6
+        }
+      },
+      {
+        "semantic": "reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired",
+          "responseKey": "reserved_lane_stale_lifecycle_frame_lane_7_the_head_is_stale_continuation_ttl_or_lease_expired",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov11_human-review-anti-bias-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19616,
+            "length": 10
+          },
+          "index": 7
+        }
+      },
+      {
+        "semantic": "diff_rendered_binary_aigov_diff_renderer_completion_via_aigov_gov11_diff_renderer_completion_the_canonical_diff_was_rendered_and_shown",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/diff_rendered_binary_aigov_diff_renderer_completion_via_aigov_gov11_diff_renderer_completion_the_canonical_diff_was_rendered_and_shown",
+          "responseKey": "diff_rendered_binary_aigov_diff_renderer_completion_via_aigov_gov11_diff_renderer_completion_the_canonical_diff_was_rendered_and_shown",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov11_human-review-anti-bias-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19616,
+            "length": 10
+          },
+          "index": 8
+        }
+      },
+      {
+        "semantic": "render_failed_binary_aigov_diff_renderer_completion_via_aigov_gov11_diff_renderer_completion_rendering_failed",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/render_failed_binary_aigov_diff_renderer_completion_via_aigov_gov11_diff_renderer_completion_rendering_failed",
+          "responseKey": "render_failed_binary_aigov_diff_renderer_completion_via_aigov_gov11_diff_renderer_completion_rendering_failed",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.gov11_human-review-anti-bias-gate.input-analyst.assessment",
+          "region": {
+            "offset": 19616,
+            "length": 10
+          },
+          "index": 9
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "axisBasis": "inputSemantics",
+    "warnings": [
+      "input axes derived from inputSemantics; openClawProjection.semantics does not name these positions, so the agent's axis names are unverified"
+    ],
+    "inputLength": 10,
+    "sequenceCount": 7
+  }
+}
