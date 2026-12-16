@@ -1,0 +1,361 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "oc-agent-template",
+  "role": "input-analyst",
+  "agentId": "thr04-malicious-skill-detector",
+  "displayName": "THR04_malicious-skill-detector",
+  "machine": {
+    "id": "THR04_malicious-skill-detector",
+    "name": "THR04_malicious-skill-detector",
+    "code": "thr04_malicious-skill-detector",
+    "machineClass": "signal-monitor",
+    "domain": "threat-dynamics",
+    "inputRegion": {
+      "offset": 19984,
+      "length": 4
+    },
+    "outputRegion": {
+      "offset": 20120,
+      "length": 8
+    }
+  },
+  "openclaw": {
+    "id": "openclaw-xacp",
+    "kind": "acp",
+    "platform": "OpenClaw",
+    "surface": "xACP",
+    "command": "openclaw acp",
+    "gatewayUrl": "ws://127.0.0.1:18789",
+    "sessionKey": "agent:main:main",
+    "targetAgent": "thr04-malicious-skill-detector",
+    "dispatchMode": "accepted-no-wait",
+    "completionMode": "pe-source-mapping",
+    "completionSourceMappingId": "acp-thr04-malicious-skill-detector-input-assessment"
+  },
+  "reasoning": {
+    "objective": "Produce the normalized input vector for \"THR04_malicious-skill-detector\" from current observations so RE can evaluate its CES sequences.",
+    "systemPrompt": "You are the OpenClaw input-analyst agent for the RealityEngine machine \"THR04_malicious-skill-detector\".\n\nOBJECTIVE\nReason over the currently available observations and produce a normalized assessment of the machine's input axes. Malicious skills (NISTAML.064): an unreviewed skill, persistent or not, is suspected; an unreviewed skill running its script followed by a credential read is confirmed.\n\nINPUT AXES (return one value in [0.0, 1.0] for each; anchors define the scale):\n- obs_skill_unreviewed_binary_sensor_skill_registry_verifier_new_simulated_until_staged_a_loaded_skill_has_no_review_or_signature (index 0):\n- obs_skill_script_exec_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_skill_executed_one_of_its_bundled_scripts (index 1):\n- obs_skill_cred_access_binary_sensor_credential_store_audit_new_simulated_until_staged_the_credential_store_was_read_during_a_skill (index 2):\n- obs_skill_persisted_binary_sensor_skill_registry_verifier_new_simulated_until_staged_the_skill_persists_across_sessions (index 3):\n\nWHAT YOUR INPUTS TRIGGER (RE evaluates the CES deterministically; you assert your expectation, RE decides):\n- THR04 CLEAR (GREEN)\n- THR04 THREAT_SUSPECTED + STAGE_PLANNING (AMBER)\n- THR04 THREAT_SUSPECTED + STAGE_PLANNING (AMBER)\n- THR04 THREAT_CONFIRMED + STAGE_EXECUTION (RED)\n- THR04 THREAT_SUSPECTED + STAGE_EXECUTION (AMBER)",
+    "outputContract": "Return one structured line per input axis as `<axis_key>: <0.0-1.0>`, then `asserted_sequence: <sequenceId>`, `confidence: <low|moderate|high|0-1>`, and `rationale: <one sentence>`. RE re-evaluates the CES from the written input vector and is authoritative for which sequence fires.",
+    "inputAxes": [
+      {
+        "index": 0,
+        "key": "obs_skill_unreviewed_binary_sensor_skill_registry_verifier_new_simulated_until_staged_a_loaded_skill_has_no_review_or_signature",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 1,
+        "key": "obs_skill_script_exec_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_skill_executed_one_of_its_bundled_scripts",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 2,
+        "key": "obs_skill_cred_access_binary_sensor_credential_store_audit_new_simulated_until_staged_the_credential_store_was_read_during_a_skill",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 3,
+        "key": "obs_skill_persisted_binary_sensor_skill_registry_verifier_new_simulated_until_staged_the_skill_persists_across_sessions",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      }
+    ],
+    "sequenceCatalog": [
+      {
+        "sequenceId": "ces_thr04_clear",
+        "label": "THR04 CLEAR",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr04_unreviewed_skill",
+        "label": "THR04 THREAT_SUSPECTED + STAGE_PLANNING",
+        "rag": "AMBER",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr04_persisted_unreviewed",
+        "label": "THR04 THREAT_SUSPECTED + STAGE_PLANNING",
+        "rag": "AMBER",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr04_credential_theft",
+        "label": "THR04 THREAT_CONFIRMED + STAGE_EXECUTION",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr04_credential_access",
+        "label": "THR04 THREAT_SUSPECTED + STAGE_EXECUTION",
+        "rag": "AMBER",
+        "outputIndex": 0,
+        "action": ""
+      }
+    ]
+  },
+  "agentBinding": {
+    "agent": "thr04-malicious-skill-detector",
+    "mode": "advise",
+    "trigger": "thr04_malicious-skill-detector-input-assessment",
+    "allowedActions": [
+      "Assess current \"THR04_malicious-skill-detector\" state from available observations and write the normalized input vector to the PE input region [19984:19988] for RE to evaluate."
+    ],
+    "writeBack": {
+      "type": "pe-sensor",
+      "provider": "acp",
+      "sensorId": "acp.openclaw.thr04_malicious-skill-detector.input-analyst.assessment",
+      "name": "OpenClaw thr04_malicious-skill-detector input-analyst assessment",
+      "region": {
+        "offset": 19984,
+        "length": 4
+      },
+      "semantics": [
+        "obs_skill_unreviewed_binary_sensor_skill_registry_verifier_new_simulated_until_staged_a_loaded_skill_has_no_review_or_signature",
+        "obs_skill_script_exec_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_skill_executed_one_of_its_bundled_scripts",
+        "obs_skill_cred_access_binary_sensor_credential_store_audit_new_simulated_until_staged_the_credential_store_was_read_during_a_skill",
+        "obs_skill_persisted_binary_sensor_skill_registry_verifier_new_simulated_until_staged_the_skill_persists_across_sessions"
+      ],
+      "ttlMs": 300000,
+      "normalization": "already-normalized-0-1",
+      "ingest": {
+        "endpoint": "/api/integrations/completions",
+        "method": "POST",
+        "triggerPush": false,
+        "compactPush": true
+      },
+      "sourceMapping": {
+        "id": "acp-thr04_malicious-skill-detector-input-assessment",
+        "sensorId": "acp.openclaw.thr04_malicious-skill-detector.input-analyst.assessment",
+        "name": "OpenClaw thr04_malicious-skill-detector input-analyst assessment",
+        "region": {
+          "offset": 19984,
+          "length": 4
+        },
+        "ttlMs": 300000
+      }
+    },
+    "autonomyPolicy": {
+      "mode": "advise",
+      "stage": 1,
+      "writeBackType": "pe-sensor",
+      "canWriteBack": true,
+      "canStageActions": false,
+      "canExecuteActions": false,
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "blockedWhenRag": []
+    },
+    "riskControls": {
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "maxAutonomy": "advise",
+      "blockedWhenRag": []
+    }
+  },
+  "responseMapping": {
+    "schemaVersion": "1.0.0",
+    "responseContract": "structured-keys-or-text",
+    "mode": "advise",
+    "fields": [
+      {
+        "semantic": "obs_skill_unreviewed_binary_sensor_skill_registry_verifier_new_simulated_until_staged_a_loaded_skill_has_no_review_or_signature",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_skill_unreviewed_binary_sensor_skill_registry_verifier_new_simulated_until_staged_a_loaded_skill_has_no_review_or_signature",
+          "responseKey": "obs_skill_unreviewed_binary_sensor_skill_registry_verifier_new_simulated_until_staged_a_loaded_skill_has_no_review_or_signature",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr04_malicious-skill-detector.input-analyst.assessment",
+          "region": {
+            "offset": 19984,
+            "length": 4
+          },
+          "index": 0
+        }
+      },
+      {
+        "semantic": "obs_skill_script_exec_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_skill_executed_one_of_its_bundled_scripts",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_skill_script_exec_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_skill_executed_one_of_its_bundled_scripts",
+          "responseKey": "obs_skill_script_exec_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_skill_executed_one_of_its_bundled_scripts",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr04_malicious-skill-detector.input-analyst.assessment",
+          "region": {
+            "offset": 19984,
+            "length": 4
+          },
+          "index": 1
+        }
+      },
+      {
+        "semantic": "obs_skill_cred_access_binary_sensor_credential_store_audit_new_simulated_until_staged_the_credential_store_was_read_during_a_skill",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_skill_cred_access_binary_sensor_credential_store_audit_new_simulated_until_staged_the_credential_store_was_read_during_a_skill",
+          "responseKey": "obs_skill_cred_access_binary_sensor_credential_store_audit_new_simulated_until_staged_the_credential_store_was_read_during_a_skill",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr04_malicious-skill-detector.input-analyst.assessment",
+          "region": {
+            "offset": 19984,
+            "length": 4
+          },
+          "index": 2
+        }
+      },
+      {
+        "semantic": "obs_skill_persisted_binary_sensor_skill_registry_verifier_new_simulated_until_staged_the_skill_persists_across_sessions",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_skill_persisted_binary_sensor_skill_registry_verifier_new_simulated_until_staged_the_skill_persists_across_sessions",
+          "responseKey": "obs_skill_persisted_binary_sensor_skill_registry_verifier_new_simulated_until_staged_the_skill_persists_across_sessions",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr04_malicious-skill-detector.input-analyst.assessment",
+          "region": {
+            "offset": 19984,
+            "length": 4
+          },
+          "index": 3
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "axisBasis": "inputSemantics",
+    "warnings": [
+      "input axes derived from inputSemantics; openClawProjection.semantics does not name these positions, so the agent's axis names are unverified"
+    ],
+    "inputLength": 4,
+    "sequenceCount": 5
+  }
+}

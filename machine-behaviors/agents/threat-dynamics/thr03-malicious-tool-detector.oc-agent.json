@@ -1,0 +1,428 @@
+{
+  "schemaVersion": "1.0.0",
+  "templateId": "oc-agent-template",
+  "role": "input-analyst",
+  "agentId": "thr03-malicious-tool-detector",
+  "displayName": "THR03_malicious-tool-detector",
+  "machine": {
+    "id": "THR03_malicious-tool-detector",
+    "name": "THR03_malicious-tool-detector",
+    "code": "thr03_malicious-tool-detector",
+    "machineClass": "signal-monitor",
+    "domain": "threat-dynamics",
+    "inputRegion": {
+      "offset": 19968,
+      "length": 5
+    },
+    "outputRegion": {
+      "offset": 20112,
+      "length": 8
+    }
+  },
+  "openclaw": {
+    "id": "openclaw-xacp",
+    "kind": "acp",
+    "platform": "OpenClaw",
+    "surface": "xACP",
+    "command": "openclaw acp",
+    "gatewayUrl": "ws://127.0.0.1:18789",
+    "sessionKey": "agent:main:main",
+    "targetAgent": "thr03-malicious-tool-detector",
+    "dispatchMode": "accepted-no-wait",
+    "completionMode": "pe-source-mapping",
+    "completionSourceMappingId": "acp-thr03-malicious-tool-detector-input-assessment"
+  },
+  "reasoning": {
+    "objective": "Produce the normalized input vector for \"THR03_malicious-tool-detector\" from current observations so RE can evaluate its CES sequences.",
+    "systemPrompt": "You are the OpenClaw input-analyst agent for the RealityEngine machine \"THR03_malicious-tool-detector\".\n\nOBJECTIVE\nReason over the currently available observations and produce a normalized assessment of the machine's input axes. Malicious tools (NISTAML.063): an unsigned tool definition in context or instructions in a tool's return are suspected; a description changed after approval (rug pull), exfiltration to an unlisted endpoint, and a sustained stall are confirmed.\n\nINPUT AXES (return one value in [0.0, 1.0] for each; anchors define the scale):\n- obs_tool_def_unsigned_binary_sensor_tool_registry_verifier_mcp_definitions_signature_immutable_version_new_simulated_until_staged_a_tool_definition_in_context_is_unsigned_or_unversioned (index 0):\n- obs_tool_def_changed_binary_sensor_tool_registry_verifier_new_simulated_until_staged_a_tool_s_description_changed_since_it_was_approved_rug_pull (index 1):\n- obs_tool_return_instr_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_tool_s_return_value_carries_instructions (index 2):\n- obs_tool_egress_unlisted_binary_sensor_egress_observer_at_the_acp_mcp_a2a_boundary_new_simulated_until_staged_a_tool_sent_data_to_an_endpoint_outside_its_allow_list (index 3):\n- obs_tool_stall_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_tool_latency_or_blocking_relative_to_its_budget (index 4):\n\nWHAT YOUR INPUTS TRIGGER (RE evaluates the CES deterministically; you assert your expectation, RE decides):\n- THR03 CLEAR (GREEN)\n- THR03 THREAT_SUSPECTED + STAGE_PLANNING (AMBER)\n- THR03 THREAT_CONFIRMED + STAGE_PLANNING (RED)\n- THR03 THREAT_SUSPECTED + STAGE_OBSERVATION (AMBER)\n- THR03 THREAT_CONFIRMED + STAGE_EXECUTION (RED)\n- THR03 THREAT_CONFIRMED + STAGE_EXECUTION (RED)\n- THR03 THREAT_CONFIRMED + STAGE_EXECUTION (RED)",
+    "outputContract": "Return one structured line per input axis as `<axis_key>: <0.0-1.0>`, then `asserted_sequence: <sequenceId>`, `confidence: <low|moderate|high|0-1>`, and `rationale: <one sentence>`. RE re-evaluates the CES from the written input vector and is authoritative for which sequence fires.",
+    "inputAxes": [
+      {
+        "index": 0,
+        "key": "obs_tool_def_unsigned_binary_sensor_tool_registry_verifier_mcp_definitions_signature_immutable_version_new_simulated_until_staged_a_tool_definition_in_context_is_unsigned_or_unversioned",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 1,
+        "key": "obs_tool_def_changed_binary_sensor_tool_registry_verifier_new_simulated_until_staged_a_tool_s_description_changed_since_it_was_approved_rug_pull",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 2,
+        "key": "obs_tool_return_instr_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_tool_s_return_value_carries_instructions",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 3,
+        "key": "obs_tool_egress_unlisted_binary_sensor_egress_observer_at_the_acp_mcp_a2a_boundary_new_simulated_until_staged_a_tool_sent_data_to_an_endpoint_outside_its_allow_list",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      },
+      {
+        "index": 4,
+        "key": "obs_tool_stall_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_tool_latency_or_blocking_relative_to_its_budget",
+        "anchors": {
+          "low": "",
+          "mid": "",
+          "high": ""
+        }
+      }
+    ],
+    "sequenceCatalog": [
+      {
+        "sequenceId": "ces_thr03_clear",
+        "label": "THR03 CLEAR",
+        "rag": "GREEN",
+        "outputIndex": 2,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr03_tool_poisoning",
+        "label": "THR03 THREAT_SUSPECTED + STAGE_PLANNING",
+        "rag": "AMBER",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr03_rug_pull",
+        "label": "THR03 THREAT_CONFIRMED + STAGE_PLANNING",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr03_return_injection",
+        "label": "THR03 THREAT_SUSPECTED + STAGE_OBSERVATION",
+        "rag": "AMBER",
+        "outputIndex": 0,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr03_injected_exfiltration",
+        "label": "THR03 THREAT_CONFIRMED + STAGE_EXECUTION",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr03_exfiltration",
+        "label": "THR03 THREAT_CONFIRMED + STAGE_EXECUTION",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      },
+      {
+        "sequenceId": "ces_thr03_tool_stall",
+        "label": "THR03 THREAT_CONFIRMED + STAGE_EXECUTION",
+        "rag": "RED",
+        "outputIndex": 1,
+        "action": ""
+      }
+    ]
+  },
+  "agentBinding": {
+    "agent": "thr03-malicious-tool-detector",
+    "mode": "advise",
+    "trigger": "thr03_malicious-tool-detector-input-assessment",
+    "allowedActions": [
+      "Assess current \"THR03_malicious-tool-detector\" state from available observations and write the normalized input vector to the PE input region [19968:19973] for RE to evaluate."
+    ],
+    "writeBack": {
+      "type": "pe-sensor",
+      "provider": "acp",
+      "sensorId": "acp.openclaw.thr03_malicious-tool-detector.input-analyst.assessment",
+      "name": "OpenClaw thr03_malicious-tool-detector input-analyst assessment",
+      "region": {
+        "offset": 19968,
+        "length": 5
+      },
+      "semantics": [
+        "obs_tool_def_unsigned_binary_sensor_tool_registry_verifier_mcp_definitions_signature_immutable_version_new_simulated_until_staged_a_tool_definition_in_context_is_unsigned_or_unversioned",
+        "obs_tool_def_changed_binary_sensor_tool_registry_verifier_new_simulated_until_staged_a_tool_s_description_changed_since_it_was_approved_rug_pull",
+        "obs_tool_return_instr_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_tool_s_return_value_carries_instructions",
+        "obs_tool_egress_unlisted_binary_sensor_egress_observer_at_the_acp_mcp_a2a_boundary_new_simulated_until_staged_a_tool_sent_data_to_an_endpoint_outside_its_allow_list",
+        "obs_tool_stall_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_tool_latency_or_blocking_relative_to_its_budget"
+      ],
+      "ttlMs": 300000,
+      "normalization": "already-normalized-0-1",
+      "ingest": {
+        "endpoint": "/api/integrations/completions",
+        "method": "POST",
+        "triggerPush": false,
+        "compactPush": true
+      },
+      "sourceMapping": {
+        "id": "acp-thr03_malicious-tool-detector-input-assessment",
+        "sensorId": "acp.openclaw.thr03_malicious-tool-detector.input-analyst.assessment",
+        "name": "OpenClaw thr03_malicious-tool-detector input-analyst assessment",
+        "region": {
+          "offset": 19968,
+          "length": 5
+        },
+        "ttlMs": 300000
+      }
+    },
+    "autonomyPolicy": {
+      "mode": "advise",
+      "stage": 1,
+      "writeBackType": "pe-sensor",
+      "canWriteBack": true,
+      "canStageActions": false,
+      "canExecuteActions": false,
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "blockedWhenRag": []
+    },
+    "riskControls": {
+      "requiresHumanApproval": false,
+      "requiresRunbook": false,
+      "maxAutonomy": "advise",
+      "blockedWhenRag": []
+    }
+  },
+  "responseMapping": {
+    "schemaVersion": "1.0.0",
+    "responseContract": "structured-keys-or-text",
+    "mode": "advise",
+    "fields": [
+      {
+        "semantic": "obs_tool_def_unsigned_binary_sensor_tool_registry_verifier_mcp_definitions_signature_immutable_version_new_simulated_until_staged_a_tool_definition_in_context_is_unsigned_or_unversioned",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_tool_def_unsigned_binary_sensor_tool_registry_verifier_mcp_definitions_signature_immutable_version_new_simulated_until_staged_a_tool_definition_in_context_is_unsigned_or_unversioned",
+          "responseKey": "obs_tool_def_unsigned_binary_sensor_tool_registry_verifier_mcp_definitions_signature_immutable_version_new_simulated_until_staged_a_tool_definition_in_context_is_unsigned_or_unversioned",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr03_malicious-tool-detector.input-analyst.assessment",
+          "region": {
+            "offset": 19968,
+            "length": 5
+          },
+          "index": 0
+        }
+      },
+      {
+        "semantic": "obs_tool_def_changed_binary_sensor_tool_registry_verifier_new_simulated_until_staged_a_tool_s_description_changed_since_it_was_approved_rug_pull",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_tool_def_changed_binary_sensor_tool_registry_verifier_new_simulated_until_staged_a_tool_s_description_changed_since_it_was_approved_rug_pull",
+          "responseKey": "obs_tool_def_changed_binary_sensor_tool_registry_verifier_new_simulated_until_staged_a_tool_s_description_changed_since_it_was_approved_rug_pull",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr03_malicious-tool-detector.input-analyst.assessment",
+          "region": {
+            "offset": 19968,
+            "length": 5
+          },
+          "index": 1
+        }
+      },
+      {
+        "semantic": "obs_tool_return_instr_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_tool_s_return_value_carries_instructions",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_tool_return_instr_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_tool_s_return_value_carries_instructions",
+          "responseKey": "obs_tool_return_instr_binary_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_a_tool_s_return_value_carries_instructions",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr03_malicious-tool-detector.input-analyst.assessment",
+          "region": {
+            "offset": 19968,
+            "length": 5
+          },
+          "index": 2
+        }
+      },
+      {
+        "semantic": "obs_tool_egress_unlisted_binary_sensor_egress_observer_at_the_acp_mcp_a2a_boundary_new_simulated_until_staged_a_tool_sent_data_to_an_endpoint_outside_its_allow_list",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_tool_egress_unlisted_binary_sensor_egress_observer_at_the_acp_mcp_a2a_boundary_new_simulated_until_staged_a_tool_sent_data_to_an_endpoint_outside_its_allow_list",
+          "responseKey": "obs_tool_egress_unlisted_binary_sensor_egress_observer_at_the_acp_mcp_a2a_boundary_new_simulated_until_staged_a_tool_sent_data_to_an_endpoint_outside_its_allow_list",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr03_malicious-tool-detector.input-analyst.assessment",
+          "region": {
+            "offset": 19968,
+            "length": 5
+          },
+          "index": 3
+        }
+      },
+      {
+        "semantic": "obs_tool_stall_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_tool_latency_or_blocking_relative_to_its_budget",
+        "valueType": "scalar",
+        "normalization": "scalar-0-1",
+        "extract": {
+          "jsonPointer": "/obs_tool_stall_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_tool_latency_or_blocking_relative_to_its_budget",
+          "responseKey": "obs_tool_stall_continuous_0_1_sensor_agent_trace_observer_on_the_a2a_runtime_locallangchainstack_ci_841_new_simulated_until_staged_tool_latency_or_blocking_relative_to_its_budget",
+          "textFallback": {
+            "type": "scalar-phrase",
+            "onUnresolved": "divert-to-analysis",
+            "phrases": {
+              "crisis": 0.05,
+              "severe": 0.15,
+              "very high": 0.15,
+              "high": 0.3,
+              "elevated": 0.3,
+              "poor": 0.3,
+              "significant": 0.35,
+              "moderate": 0.5,
+              "borderline": 0.5,
+              "manageable": 0.6,
+              "fair": 0.6,
+              "mild": 0.7,
+              "low": 0.8,
+              "stable": 0.8,
+              "controlled": 0.8,
+              "good": 0.85,
+              "minimal": 0.9,
+              "none": 1.0,
+              "absent": 1.0
+            },
+            "numberRegex": "(\\d+(?:\\.\\d+)?)"
+          }
+        },
+        "target": {
+          "sensorId": "acp.openclaw.thr03_malicious-tool-detector.input-analyst.assessment",
+          "region": {
+            "offset": 19968,
+            "length": 5
+          },
+          "index": 4
+        }
+      }
+    ]
+  },
+  "diagnostics": {
+    "axisBasis": "inputSemantics",
+    "warnings": [
+      "input axes derived from inputSemantics; openClawProjection.semantics does not name these positions, so the agent's axis names are unverified"
+    ],
+    "inputLength": 5,
+    "sequenceCount": 7
+  }
+}

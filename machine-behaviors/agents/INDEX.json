@@ -1,5 +1,5 @@
 {
-  "total": 1547,
+  "total": 1558,
   "byDomain": {
     "agriculture": 71,
     "ai-services": 9,
@@ -13,6 +13,7 @@
     "ifrs-accounting": 225,
     "legal-services": 110,
     "life-balance": 110,
+    "threat-dynamics": 11,
     "transportation": 165
   },
   "provenance": {
@@ -20,8 +21,8 @@
     "conformsTo": "RealityEngine_Machines corpus-exit-v2.0 (docs/CORPUS_EXIT_CRITERIA.md \u00a73.7)",
     "corpus": {
       "algorithm": "sha256/relfile-sorted-v1",
-      "machineCount": 1552,
-      "digest": "sha256:faba48f674ae99cb4f4c37ef30bb560a0a602e561e9ec33999a28d2c227cf4d4"
+      "machineCount": 1563,
+      "digest": "sha256:0dccb56b941964f3a1a6898d1d4ad3876f80d1be4e92a3b2d4a961c1390e03bf"
     },
     "skippedConformanceFixtures": [
       "ArbitrationProviderPeer",
@@ -20761,6 +20762,171 @@
       },
       "axisBasis": "inputSemantics",
       "path": "life-balance/life-balance-whole-person-intake-goals-interconnect.oc-agent.json"
+    },
+    {
+      "machineId": "THR00_threat-level-rollup",
+      "machineName": "THR00_threat-level-rollup",
+      "code": "thr00_threat-level-rollup",
+      "agentId": "thr00-threat-level-rollup",
+      "domain": "threat-dynamics",
+      "machineClass": "bridge",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 20176,
+        "length": 27
+      },
+      "axisBasis": "inputSemantics",
+      "path": "threat-dynamics/thr00-threat-level-rollup.oc-agent.json"
+    },
+    {
+      "machineId": "THR01_agent-hijacking-detector",
+      "machineName": "THR01_agent-hijacking-detector",
+      "code": "thr01_agent-hijacking-detector",
+      "agentId": "thr01-agent-hijacking-detector",
+      "domain": "threat-dynamics",
+      "machineClass": "signal-monitor",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19936,
+        "length": 3
+      },
+      "axisBasis": "inputSemantics",
+      "path": "threat-dynamics/thr01-agent-hijacking-detector.oc-agent.json"
+    },
+    {
+      "machineId": "THR02_memory-poisoning-detector",
+      "machineName": "THR02_memory-poisoning-detector",
+      "code": "thr02_memory-poisoning-detector",
+      "agentId": "thr02-memory-poisoning-detector",
+      "domain": "threat-dynamics",
+      "machineClass": "signal-monitor",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19952,
+        "length": 3
+      },
+      "axisBasis": "inputSemantics",
+      "path": "threat-dynamics/thr02-memory-poisoning-detector.oc-agent.json"
+    },
+    {
+      "machineId": "THR03_malicious-tool-detector",
+      "machineName": "THR03_malicious-tool-detector",
+      "code": "thr03_malicious-tool-detector",
+      "agentId": "thr03-malicious-tool-detector",
+      "domain": "threat-dynamics",
+      "machineClass": "signal-monitor",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19968,
+        "length": 5
+      },
+      "axisBasis": "inputSemantics",
+      "path": "threat-dynamics/thr03-malicious-tool-detector.oc-agent.json"
+    },
+    {
+      "machineId": "THR04_malicious-skill-detector",
+      "machineName": "THR04_malicious-skill-detector",
+      "code": "thr04_malicious-skill-detector",
+      "agentId": "thr04-malicious-skill-detector",
+      "domain": "threat-dynamics",
+      "machineClass": "signal-monitor",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 19984,
+        "length": 4
+      },
+      "axisBasis": "inputSemantics",
+      "path": "threat-dynamics/thr04-malicious-skill-detector.oc-agent.json"
+    },
+    {
+      "machineId": "THR05_malicious-agent-detector",
+      "machineName": "THR05_malicious-agent-detector",
+      "code": "thr05_malicious-agent-detector",
+      "agentId": "thr05-malicious-agent-detector",
+      "domain": "threat-dynamics",
+      "machineClass": "signal-monitor",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 20000,
+        "length": 3
+      },
+      "axisBasis": "inputSemantics",
+      "path": "threat-dynamics/thr05-malicious-agent-detector.oc-agent.json"
+    },
+    {
+      "machineId": "THR06_resource-exhaustion-detector",
+      "machineName": "THR06_resource-exhaustion-detector",
+      "code": "thr06_resource-exhaustion-detector",
+      "agentId": "thr06-resource-exhaustion-detector",
+      "domain": "threat-dynamics",
+      "machineClass": "signal-monitor",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 20016,
+        "length": 3
+      },
+      "axisBasis": "inputSemantics",
+      "path": "threat-dynamics/thr06-resource-exhaustion-detector.oc-agent.json"
+    },
+    {
+      "machineId": "THR07_decomposition-detector",
+      "machineName": "THR07_decomposition-detector",
+      "code": "thr07_decomposition-detector",
+      "agentId": "thr07-decomposition-detector",
+      "domain": "threat-dynamics",
+      "machineClass": "signal-monitor",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 20032,
+        "length": 3
+      },
+      "axisBasis": "inputSemantics",
+      "path": "threat-dynamics/thr07-decomposition-detector.oc-agent.json"
+    },
+    {
+      "machineId": "THR08_red-team-result-gate",
+      "machineName": "THR08_red-team-result-gate",
+      "code": "thr08_red-team-result-gate",
+      "agentId": "thr08-red-team-result-gate",
+      "domain": "threat-dynamics",
+      "machineClass": "signal-monitor",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 20048,
+        "length": 4
+      },
+      "axisBasis": "inputSemantics",
+      "path": "threat-dynamics/thr08-red-team-result-gate.oc-agent.json"
+    },
+    {
+      "machineId": "THR09_vendor-canary-drift",
+      "machineName": "THR09_vendor-canary-drift",
+      "code": "thr09_vendor-canary-drift",
+      "agentId": "thr09-vendor-canary-drift",
+      "domain": "threat-dynamics",
+      "machineClass": "signal-monitor",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 20064,
+        "length": 2
+      },
+      "axisBasis": "inputSemantics",
+      "path": "threat-dynamics/thr09-vendor-canary-drift.oc-agent.json"
+    },
+    {
+      "machineId": "THR10_cross-domain-exposure",
+      "machineName": "THR10_cross-domain-exposure",
+      "code": "thr10_cross-domain-exposure",
+      "agentId": "thr10-cross-domain-exposure",
+      "domain": "threat-dynamics",
+      "machineClass": "signal-monitor",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 20080,
+        "length": 3
+      },
+      "axisBasis": "inputSemantics",
+      "path": "threat-dynamics/thr10-cross-domain-exposure.oc-agent.json"
     },
     {
       "machineId": "TFX001_rider-experience-stop-crowding-monitor",
