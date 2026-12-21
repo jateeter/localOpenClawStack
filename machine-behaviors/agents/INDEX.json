@@ -1,9 +1,9 @@
 {
-  "total": 1576,
+  "total": 1577,
   "byDomain": {
     "agriculture": 71,
     "ai-governance-regime": 18,
-    "ai-services": 9,
+    "ai-services": 10,
     "built-space": 165,
     "community-services": 113,
     "data-center": 65,
@@ -22,8 +22,8 @@
     "conformsTo": "RealityEngine_Machines corpus-exit-v2.0 (docs/CORPUS_EXIT_CRITERIA.md \u00a73.7)",
     "corpus": {
       "algorithm": "sha256/relfile-sorted-v1",
-      "machineCount": 1581,
-      "digest": "sha256:8755fb0b20b6fc38bdfdf04119f307c8b63ddd74331bf23ba1fa9115dec557ae"
+      "machineCount": 1582,
+      "digest": "sha256:bbf8efd1902b5fe05e449425c61f89bd5b42232e35cd80f7801791fe26255913"
     },
     "skippedConformanceFixtures": [
       "ArbitrationProviderPeer",
@@ -1413,6 +1413,21 @@
       },
       "axisBasis": "openClawProjection",
       "path": "ai-services/ai-cooling-regulator.oc-agent.json"
+    },
+    {
+      "machineId": "ai-document-review-workflow",
+      "machineName": "AI Document Review Workflow",
+      "code": "aidocumentreviewworkflow",
+      "agentId": "ai-document-review-workflow",
+      "domain": "ai-services",
+      "machineClass": "signal-monitor",
+      "role": "input-analyst",
+      "inputRegion": {
+        "offset": 16510,
+        "length": 6
+      },
+      "axisBasis": "inputSemantics",
+      "path": "ai-services/ai-document-review-workflow.oc-agent.json"
     },
     {
       "machineId": "ai-hardware-resilience",
