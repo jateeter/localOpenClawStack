@@ -24,6 +24,6 @@ One input-analyst agent per machine (1576 total), under `agents/<domain>/`.
 
 axis grounding: inputSemantics=393, openClawProjection=1183
 
-Conforms to: RealityEngine_Machines corpus-exit-v2.0 (docs/CORPUS_EXIT_CRITERIA.md §3.7). Corpus: 1581 machines, `sha256:b298fcd1f37c9ff25b16fa56a58d71f511b4fc4abff3c0b8cfec5a142fc06cb6`.
+Conforms to: RealityEngine_Machines corpus-exit-v2.0 (docs/CORPUS_EXIT_CRITERIA.md §3.7). Corpus: 1581 machines, `sha256:8755fb0b20b6fc38bdfdf04119f307c8b63ddd74331bf23ba1fa9115dec557ae`.
 
 Regenerate: `python3 materialize_agents.py --fresh`.
