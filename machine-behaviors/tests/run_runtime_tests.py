@@ -68,7 +68,8 @@ for mp in sorted((MACHINES_REPO / "machines").rglob("*.json")):
 # 1 + 2: the corpus
 schema = minischema.load_schema(BEHAVIOR_SCHEMA) if BEHAVIOR_SCHEMA.is_file() else None
 identical = invalid = named = checked = 0
-for spec_path in sorted((ROOT / "agents").glob("*/*.oc-agent.json")):
+spec_paths = sorted((ROOT / "agents").glob("*/*.oc-agent.json"))
+for spec_path in spec_paths:
     committed = spec_path.read_text()
     spec = json.loads(committed)
     mfile = by_id.get(spec["machine"]["id"])
@@ -81,7 +82,18 @@ for spec_path in sorted((ROOT / "agents").glob("*/*.oc-agent.json")):
     if schema is not None and minischema.validate(behavior, schema):
         invalid += 1
     named += behavior["reasoning"]["instructions"].startswith("You are the OpenClaw")
-check("corpus behaviors were derived", checked > 1000, f"derived {checked}")
+# No count is pinned here (owner, 2026-12-20; RealityEngine_CI#1101, #117): every
+# committed agent must join a corpus machine and be derived, and the number of
+# agents is the corpus contract's, when RealityEngine_Machines is beside us.
+check("every committed agent joins a corpus machine and was derived",
+      0 < checked == len(spec_paths), f"derived {checked} of {len(spec_paths)}")
+contract = MACHINES_REPO / "domains" / "corpus-contract.json"
+if contract.is_file():
+    agents = json.loads(contract.read_text())["counts"]["agents"]
+    check("the committed agents are the corpus contract's", len(spec_paths) == agents,
+          f"{len(spec_paths)} committed, the contract declares {agents}")
+else:
+    print("  skip agent count vs the corpus contract: RealityEngine_Machines not beside this checkout")
 check("OpenClaw render of every corpus behavior is the committed agent", identical == checked,
       f"{checked - identical} differ")
 if schema is None:
