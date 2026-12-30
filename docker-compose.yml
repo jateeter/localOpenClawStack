@@ -114,3 +114,10 @@ services:
     restart: unless-stopped
     security_opt:
       - no-new-privileges:true
+
+networks:
+  default:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: ${OPENCLAW_SUBNET:-10.204.0.0/16}
