@@ -1,6 +1,14 @@
+# The project name is fixed here rather than taken from the checkout's directory,
+# and RE_COMPOSE_PREFIX (unset: no prefix, today's name) gives a second workspace
+# on the same Docker its own projects, volumes and images (RealityEngine_CI
+# scripts/nightly-regression.sh; owner, 2026-12-30).
+name: ${RE_COMPOSE_PREFIX:-}localopenclawstack
+
 services:
   openclaw-gateway:
-    image: local/openclaw-gateway:${OPENCLAW_VERSION:-latest}
+    labels:
+      org.realityengine.stack: localopenclawstack
+    image: local/${RE_COMPOSE_PREFIX:-}openclaw-gateway:${OPENCLAW_VERSION:-latest}
     build:
       context: .
       dockerfile: Dockerfile.openclaw-gateway
@@ -54,6 +62,8 @@ services:
       - no-new-privileges:true
 
   open-webui:
+    labels:
+      org.realityengine.stack: localopenclawstack
     image: ${OPEN_WEBUI_IMAGE:-ghcr.io/open-webui/open-webui:v0.11.3}
     ports:
       - "127.0.0.1:${OPEN_WEBUI_PORT:-8080}:8080"
@@ -95,6 +105,8 @@ services:
       - no-new-privileges:true
 
   browser:
+    labels:
+      org.realityengine.stack: localopenclawstack
     image: ${BROWSER_IMAGE:-coollabsio/openclaw-browser:0.3.0}
     # CDP for a native gateway on the Mac. Loopback only: CDP is unauthenticated,
     # so it must never be reachable from the LAN (RealityEngine_CI#592). The image
