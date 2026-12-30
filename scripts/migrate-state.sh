@@ -117,7 +117,7 @@ restore_hint="restore: rm -rf $OC_DIR && tar -xzf $backup -C $(dirname "$OC_DIR"
 [[ "$NATIVE" == false ]] && { docker compose stop openclaw-gateway >/dev/null 2>&1 || true; }
 
 doctor() { # <version>
-  local v="$1" image="local/openclaw-gateway:$1"
+  local v="$1" image="local/${RE_COMPOSE_PREFIX:-}openclaw-gateway:$1"
   note "openclaw doctor --fix at $v"
   if [[ "$NATIVE" == true ]]; then
     OPENCLAW_STATE_DIR="$OC_DIR" OPENCLAW_CONFIG_PATH="$OC_CONFIG" \
